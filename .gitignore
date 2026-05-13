@@ -1,10 +1,29 @@
+# Nuxt dev/build outputs
+.output
+.data
+.nuxt
+.nitro
+.cache
+dist
+
+# Node dependencies
 node_modules
-.vitepress/cache
-.vitepress/dist
-.DS_Store
+
+# Logs
+logs
 *.log
 
-# Local AI skills — not committed to repo
+# Misc
+.DS_Store
+.fleet
+.idea
+
+# Local env files
+.env
+.env.*
+!.env.example
+
+# Local AI skills / tooling — not committed to repo
 .claude*
 .omc*
 .local*
@@ -12,6 +31,6 @@ node_modules
 # Internal AI instructions
 CLAUDE.md
 
-# Standalone pages — content already in index.md
+# Standalone pages — content already in app/pages/index.vue
 about.md
 contact.md

@@ -1,61 +1,75 @@
-# Personal Blog & Portfolio — Yim Chik Kien
+# Nuxt Minimal Starter
 
-A personal site built with [VitePress](https://vitepress.dev) + [Tailwind CSS](https://tailwindcss.com), deployed for free on GitHub Pages.
+Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
 
-Source for: home, about, projects, skills, blog, contact.
+## Setup
 
-## Local development
+Make sure to install dependencies:
 
 ```bash
+# npm
 npm install
-npm run docs:dev      # serve at http://localhost:5173
-npm run docs:build    # build static site to .vitepress/dist
-npm run docs:preview  # preview the production build locally
+
+# pnpm
+pnpm install
+
+# yarn
+yarn install
+
+# bun
+bun install
 ```
 
-## Deployment
+## Development Server
 
-Pushing to `main` triggers `.github/workflows/deploy.yml`, which builds the VitePress site and publishes it to GitHub Pages.
+Start the development server on `http://localhost:3000`:
 
-**One-time GitHub setup**:
+```bash
+# npm
+npm run dev
 
-1. Create a repo named **`<your-username>.github.io`** (so the site lives at `https://<your-username>.github.io`).
-2. Push this directory to the new repo.
-3. In repo Settings → Pages, set **Source: GitHub Actions**.
-4. The first push to `main` will run the workflow and publish the site.
+# pnpm
+pnpm dev
 
-If you instead use a project repo (e.g. `personal-blog`), set `base: '/personal-blog/'` in `.vitepress/config.ts` so asset paths resolve correctly.
+# yarn
+yarn dev
 
-## Editing
+# bun
+bun run dev
+```
 
-| What | Where |
-|---|---|
-| Site config & nav | `.vitepress/config.ts` |
-| Theme tweaks / Tailwind directives | `.vitepress/theme/style.css` |
-| Tailwind config | `tailwind.config.js` |
-| Home page | `index.md` |
-| About / Projects / Skills / Contact | `about.md`, `projects.md`, `skills.md`, `contact.md` |
-| Blog index | `blog/index.md` |
-| Blog posts | `blog/*.md` |
+## Production
 
-## Adding a blog post
+Build the application for production:
 
-1. Create `blog/<slug>.md` with frontmatter:
+```bash
+# npm
+npm run build
 
-   ```yaml
-   ---
-   title: Your post title
-   description: One-line summary
-   date: 2026-04-30
-   ---
-   ```
+# pnpm
+pnpm build
 
-2. Add it to the list in `blog/index.md`.
-3. Add a sidebar entry in `.vitepress/config.ts` under `themeConfig.sidebar['/blog/']`.
+# yarn
+yarn build
 
-## Stack
+# bun
+bun run build
+```
 
-- VitePress 1.x (Vue 3, Vite-powered static site generator)
-- Tailwind CSS 3.x
-- PostCSS + Autoprefixer
-- GitHub Actions → GitHub Pages
+Locally preview production build:
+
+```bash
+# npm
+npm run preview
+
+# pnpm
+pnpm preview
+
+# yarn
+yarn preview
+
+# bun
+bun run preview
+```
+
+Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.

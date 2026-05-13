@@ -1,13 +1,13 @@
-# Builds the VitePress site on every push to `main` and deploys it to GitHub Pages.
+# Builds the Nuxt 4 portfolio on every push to `main` and deploys to GitHub Pages.
 # Setup:
 #   1. Repo Settings → Pages → Source: "GitHub Actions"
-#   2. If this is a project repo (not <user>.github.io), set `base: '/<repo>/'`
-#      in .vitepress/config.ts
-name: Deploy VitePress site to GitHub Pages
+#   2. If this is a project repo (not <user>.github.io), set
+#      NUXT_APP_BASE_URL=/<repo-name>/ in repo Settings → Secrets and variables → Actions → Variables
+name: Deploy Nuxt 4 site to GitHub Pages
 
 on:
   push:
-    branches: [main]
+    branches: [main, nuxt-rebuild]
   workflow_dispatch:
 
 permissions:
@@ -25,28 +25,33 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
         with:
-          fetch-depth: 0
+          version: 9
 
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
-          cache: npm
+          node-version: 22
+          cache: pnpm
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
       - name: Install dependencies
-        run: npm ci
+        run: pnpm install --frozen-lockfile
 
-      - name: Build with VitePress
-        run: npm run docs:build
+      - name: Generate static site
+        env:
+          NUXT_APP_BASE_URL: ${{ vars.NUXT_APP_BASE_URL || '/' }}
+        run: pnpm run generate
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .vitepress/dist
+          path: .output/public
 
   deploy:
     needs: build
