@@ -11,78 +11,175 @@ import { onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vitepress'
 import ThreeBackground from './ThreeBackground.vue'
 
-const REVEAL = '.timeline-item, .bento-cell, .stat-item, .card, .contact-card, .post-item, .intro-box, .section-eyebrow, .section-heading, .subsection-heading, .strength-item'
-
-let revealObs: IntersectionObserver | null = null
-let batchCount = 0
-let batchTimer: ReturnType<typeof setTimeout> | null = null
+let lenis: any = null
+let gsapInstance: any = null
+let ScrollTrigger: any = null
+let rafId = 0
 let mouseFn: ((e: MouseEvent) => void) | null = null
-let scrollFn: (() => void) | null = null
 
-function initReveal() {
-  revealObs?.disconnect()
-  batchCount = 0
-  if (batchTimer) clearTimeout(batchTimer)
-
-  revealObs = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return
-        const el = entry.target as HTMLElement
-        el.style.transitionDelay = `${Math.min(batchCount * 0.075, 0.38)}s`
-        el.classList.add('visible')
-        revealObs?.unobserve(el)
-        batchCount++
-        if (batchTimer) clearTimeout(batchTimer)
-        batchTimer = setTimeout(() => { batchCount = 0 }, 650)
-      })
-    },
-    { threshold: 0.06, rootMargin: '0px 0px -40px 0px' }
-  )
-
-  document.querySelectorAll(REVEAL).forEach((el) => {
-    el.classList.add('reveal')
-    revealObs!.observe(el)
-  })
+// Split a heading into word spans so each word can animate independently
+function splitWords(el: HTMLElement) {
+  if (el.dataset.split === '1') return
+  const html = el.innerHTML.replace(/\s*<br\s*\/?>\s*/gi, '|||BR|||')
+  const plain = html.replace(/<[^>]+>/g, '')
+  const lines = plain.split('|||BR|||')
+  el.innerHTML = lines
+    .map(line =>
+      line
+        .trim()
+        .split(/\s+/)
+        .map(w => `<span class="word-wrap"><span class="word">${w}</span></span>`)
+        .join(' ')
+    )
+    .join('<br>')
+  el.dataset.split = '1'
 }
 
-function initCounters() {
+async function initAnimations() {
+  if (typeof window === 'undefined') return
+  const { default: Lenis } = await import('lenis')
+  const gsapMod = await import('gsap')
+  const { ScrollTrigger: ST } = await import('gsap/ScrollTrigger')
+  gsapInstance = (gsapMod as any).gsap || (gsapMod as any).default
+  ScrollTrigger = ST
+  gsapInstance.registerPlugin(ScrollTrigger)
+
+  lenis = new Lenis({
+    duration: 1.15,
+    easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    smoothWheel: true,
+    wheelMultiplier: 1,
+    touchMultiplier: 1.5,
+  })
+
+  lenis.on('scroll', (e: any) => {
+    ScrollTrigger.update()
+    const limit = e.limit || (document.documentElement.scrollHeight - window.innerHeight)
+    const pct = limit > 0 ? (e.scroll / limit) : 0
+    document.documentElement.style.setProperty('--scroll-pct', String(pct))
+  })
+
+  const raf = (time: number) => {
+    lenis.raf(time)
+    rafId = requestAnimationFrame(raf)
+  }
+  rafId = requestAnimationFrame(raf)
+
+  // Hero word-by-word entrance
+  const heroName = document.querySelector('.VPHero .name .clip') as HTMLElement | null
+  const heroText = document.querySelector('.VPHero .text') as HTMLElement | null
+  const heroTag = document.querySelector('.VPHero .tagline') as HTMLElement | null
+
+  if (heroName) {
+    splitWords(heroName)
+    gsapInstance.from(heroName.querySelectorAll('.word'), {
+      yPercent: 110,
+      opacity: 0,
+      duration: 1.1,
+      stagger: 0.06,
+      ease: 'expo.out',
+      delay: 0.15,
+    })
+  }
+  if (heroText) {
+    splitWords(heroText)
+    gsapInstance.from(heroText.querySelectorAll('.word'), {
+      yPercent: 110,
+      opacity: 0,
+      duration: 0.9,
+      stagger: 0.04,
+      ease: 'expo.out',
+      delay: 0.55,
+    })
+  }
+  if (heroTag) {
+    gsapInstance.from(heroTag, {
+      y: 28,
+      opacity: 0,
+      duration: 0.9,
+      ease: 'expo.out',
+      delay: 0.9,
+    })
+  }
+
+  // Section heading word reveal — scroll-triggered
+  document.querySelectorAll('.section-heading').forEach((el) => {
+    const heading = el as HTMLElement
+    splitWords(heading)
+    gsapInstance.from(heading.querySelectorAll('.word'), {
+      yPercent: 110,
+      opacity: 0,
+      duration: 1.0,
+      stagger: 0.07,
+      ease: 'expo.out',
+      scrollTrigger: {
+        trigger: heading,
+        start: 'top 85%',
+        toggleActions: 'play none none none',
+      },
+    })
+  })
+
+  document.querySelectorAll('.section-eyebrow, .intro-box, .subsection-heading').forEach((el) => {
+    gsapInstance.from(el, {
+      y: 32,
+      opacity: 0,
+      duration: 0.9,
+      ease: 'expo.out',
+      scrollTrigger: {
+        trigger: el,
+        start: 'top 88%',
+        toggleActions: 'play none none none',
+      },
+    })
+  })
+
+  const cardSelectors = '.timeline-item, .bento-cell, .stat-item, .contact-card, .strength-item'
+  document.querySelectorAll(cardSelectors).forEach((el, i) => {
+    const groupIndex = i % 6
+    gsapInstance.from(el, {
+      y: 44,
+      opacity: 0,
+      scale: 0.985,
+      duration: 0.85,
+      delay: groupIndex * 0.04,
+      ease: 'expo.out',
+      scrollTrigger: {
+        trigger: el,
+        start: 'top 90%',
+        toggleActions: 'play none none none',
+      },
+    })
+  })
+
+  // Counter animation
   document.querySelectorAll('.stat-number').forEach((el) => {
     const text = el.textContent ?? ''
     const num = parseInt(text)
     if (!num) return
     const suffix = text.replace(/^\d+/, '')
-    let started = false
-
-    const obs = new IntersectionObserver((entries) => {
-      if (!entries[0].isIntersecting || started) return
-      started = true
-      obs.disconnect()
-      const duration = 1000
-      const start = performance.now()
-      const tick = (now: number) => {
-        const p = Math.min((now - start) / duration, 1)
-        const eased = 1 - Math.pow(1 - p, 3)
-        el.textContent = Math.floor(eased * num) + suffix
-        if (p < 1) requestAnimationFrame(tick)
-      }
-      requestAnimationFrame(tick)
-    }, { threshold: 0.5 })
-
-    obs.observe(el)
+    const obj = { v: 0 }
+    gsapInstance.to(obj, {
+      v: num,
+      duration: 1.4,
+      ease: 'expo.out',
+      scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none none' },
+      onUpdate: () => { el.textContent = Math.floor(obj.v) + suffix },
+    })
   })
+
+  ScrollTrigger.refresh()
 }
 
 const router = useRouter()
 
 onMounted(() => {
-  initReveal()
-  initCounters()
+  initAnimations()
 
   router.onAfterRouteChanged = () => {
     requestAnimationFrame(() => requestAnimationFrame(() => {
-      initReveal()
-      initCounters()
+      ScrollTrigger?.getAll().forEach((t: any) => t.kill())
+      initAnimations()
     }))
   }
 
@@ -91,19 +188,12 @@ onMounted(() => {
     document.documentElement.style.setProperty('--my', `${e.clientY}px`)
   }
   window.addEventListener('mousemove', mouseFn, { passive: true })
-
-  scrollFn = () => {
-    const el = document.documentElement
-    const pct = el.scrollTop / (el.scrollHeight - el.clientHeight) || 0
-    el.style.setProperty('--scroll-pct', pct.toString())
-  }
-  window.addEventListener('scroll', scrollFn, { passive: true })
 })
 
 onUnmounted(() => {
-  revealObs?.disconnect()
+  if (rafId) cancelAnimationFrame(rafId)
+  lenis?.destroy()
+  ScrollTrigger?.getAll().forEach((t: any) => t.kill())
   if (mouseFn) window.removeEventListener('mousemove', mouseFn)
-  if (scrollFn) window.removeEventListener('scroll', scrollFn)
-  if (batchTimer) clearTimeout(batchTimer)
 })
 </script>
