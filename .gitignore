@@ -1,0 +1,17 @@
+node_modules
+.vitepress/cache
+.vitepress/dist
+.DS_Store
+*.log
+
+# Local AI skills — not committed to repo
+.claude*
+.omc*
+.local*
+
+# Internal AI instructions
+CLAUDE.md
+
+# Standalone pages — content already in index.md
+about.md
+contact.md
