@@ -2,28 +2,61 @@
   <main>
     <!-- HERO -->
     <section class="hero">
-      <div class="container-fluid w-full">
-        <p class="text-eyebrow availability">
-          <span class="avail-dot"></span>
-          Available · KL &amp; Singapore · Open to remote
-        </p>
+      <DecorShapes variant="hero" />
+      <div class="hero-row container-fluid">
+        <!-- Left: text content -->
+        <div class="hero-cont">
+          <p class="text-eyebrow availability">
+            <span class="avail-dot"></span>
+            Available · KL &amp; Singapore · Open to remote
+          </p>
 
-        <h1 class="text-hero hero-name" data-hero-words data-split="words">
-          Yim Chik Kien
-        </h1>
+          <h1 class="text-hero hero-name" data-hero-words data-split="words">
+            Yim Chik Kien
+          </h1>
 
-        <p class="hero-sub" data-hero-sub>
-          Full-Stack Developer<span class="accent">.</span>
-        </p>
+          <p class="hero-sub" data-hero-sub>
+            Full-Stack Developer<span class="accent">.</span>
+          </p>
 
-        <p class="hero-tag" data-hero-tag>
-          Vue + Laravel · 5 years shipping web applications for healthcare, fintech, and
-          brand-marketing clients across Malaysia &amp; Singapore.
-        </p>
+          <p class="hero-tag" data-hero-tag>
+            Vue + Laravel · 5 years shipping web applications for healthcare, fintech, and
+            brand-marketing clients across Malaysia &amp; Singapore.
+          </p>
 
-        <div class="hero-cta" data-hero-cta>
-          <a href="#projects" class="btn-primary">View work</a>
-          <a href="#contact" class="btn-ghost">Get in touch</a>
+          <div class="hero-cta" data-hero-cta>
+            <a href="#projects" class="btn-primary">View work</a>
+            <a href="#contact" class="btn-ghost">Get in touch</a>
+          </div>
+        </div>
+
+        <!-- Right: code graphic -->
+        <div class="hero-graphic" aria-hidden="true">
+          <div class="code-window">
+            <div class="code-window-bar">
+              <span class="win-dot win-red"></span>
+              <span class="win-dot win-yellow"></span>
+              <span class="win-dot win-green"></span>
+            </div>
+            <pre class="code-block"><code><span class="ct">const</span> <span class="cv">developer</span> <span class="co">=</span> {
+  <span class="ck">name</span><span class="co">:</span> <span class="cs">'Yim Chik Kien'</span><span class="cp">,</span>
+  <span class="ck">role</span><span class="co">:</span> <span class="cs">'Full-Stack Developer'</span><span class="cp">,</span>
+  <span class="ck">stack</span><span class="co">:</span> [
+    <span class="cs">'Vue.js'</span><span class="cp">,</span> <span class="cs">'Laravel'</span><span class="cp">,</span>
+    <span class="cs">'TypeScript'</span><span class="cp">,</span> <span class="cs">'MySQL'</span>
+  ]<span class="cp">,</span>
+  <span class="ck">experience</span><span class="co">:</span> <span class="cn">5</span><span class="cp">,</span> <span class="cc">// years</span>
+  <span class="ck">projects</span><span class="co">:</span> <span class="cn">14</span><span class="cp">,</span>
+  <span class="ck">locations</span><span class="co">:</span> [<span class="cs">'KL'</span><span class="cp">,</span> <span class="cs">'Singapore'</span>]<span class="cp">,</span>
+  <span class="ck">open</span><span class="co">:</span> <span class="cn">true</span>
+}<span class="cp">;</span>
+
+<span class="ct">async function</span> <span class="cv">build</span>(<span class="ck">idea</span>) {
+  <span class="ct">const</span> <span class="cv">result</span> <span class="co">=</span> <span class="ct">await</span> ship(idea)<span class="cp">;</span>
+  <span class="ct">return</span> result<span class="cp">;</span>
+}</code></pre>
+            <div class="code-cursor"></div>
+          </div>
         </div>
       </div>
 
@@ -35,6 +68,7 @@
 
     <!-- ABOUT -->
     <section id="about" class="section">
+      <DecorShapes variant="about" />
       <div class="container-fluid">
         <div class="section-head">
           <p class="text-eyebrow" data-reveal>01 · About</p>
@@ -93,6 +127,7 @@
 
     <!-- SKILLS -->
     <section id="skills" class="section">
+      <DecorShapes variant="skills" />
       <div class="container-fluid">
         <div class="section-head">
           <p class="text-eyebrow" data-reveal>02 · Skills</p>
@@ -105,54 +140,81 @@
           <div class="skill-cat" data-reveal-item>
             <p class="cat-label">Frontend</p>
             <ul>
-              <li>Vue.js</li><li>TypeScript</li><li>Tailwind CSS</li><li>Nuxt</li><li>JavaScript</li><li>HTML5 / CSS3</li>
+              <li><img class="tech-ic" src="https://api.iconify.design/simple-icons/vuedotjs.svg?color=%23c8c8d2" alt="" loading="lazy" width="16" height="16">Vue.js</li>
+              <li><img class="tech-ic" src="https://api.iconify.design/simple-icons/typescript.svg?color=%23c8c8d2" alt="" loading="lazy" width="16" height="16">TypeScript</li>
+              <li><img class="tech-ic" src="https://api.iconify.design/simple-icons/tailwindcss.svg?color=%23c8c8d2" alt="" loading="lazy" width="16" height="16">Tailwind CSS</li>
+              <li><img class="tech-ic" src="https://api.iconify.design/simple-icons/nuxtdotjs.svg?color=%23c8c8d2" alt="" loading="lazy" width="16" height="16">Nuxt</li>
+              <li><img class="tech-ic" src="https://api.iconify.design/simple-icons/javascript.svg?color=%23c8c8d2" alt="" loading="lazy" width="16" height="16">JavaScript</li>
+              <li><img class="tech-ic" src="https://api.iconify.design/simple-icons/html5.svg?color=%23c8c8d2" alt="" loading="lazy" width="16" height="16">HTML5 / CSS3</li>
             </ul>
           </div>
           <div class="skill-cat" data-reveal-item>
             <p class="cat-label">Backend</p>
             <ul>
-              <li>Laravel</li><li>PHP</li><li>MySQL</li><li>REST APIs</li><li>SQLite</li><li>SQL</li>
+              <li><img class="tech-ic" src="https://api.iconify.design/simple-icons/laravel.svg?color=%23c8c8d2" alt="" loading="lazy" width="16" height="16">Laravel</li>
+              <li><img class="tech-ic" src="https://api.iconify.design/simple-icons/php.svg?color=%23c8c8d2" alt="" loading="lazy" width="16" height="16">PHP</li>
+              <li><img class="tech-ic" src="https://api.iconify.design/simple-icons/mysql.svg?color=%23c8c8d2" alt="" loading="lazy" width="16" height="16">MySQL</li>
+              <li>REST APIs</li>
+              <li><img class="tech-ic" src="https://api.iconify.design/simple-icons/sqlite.svg?color=%23c8c8d2" alt="" loading="lazy" width="16" height="16">SQLite</li>
+              <li>SQL</li>
             </ul>
           </div>
           <div class="skill-cat" data-reveal-item>
             <p class="cat-label">CMS &amp; Tools</p>
             <ul>
-              <li>WordPress</li><li>Adobe Experience Manager</li><li>Webpack</li><li>Git / Bitbucket</li><li>Jira</li>
+              <li><img class="tech-ic" src="https://api.iconify.design/simple-icons/wordpress.svg?color=%23c8c8d2" alt="" loading="lazy" width="16" height="16">WordPress</li>
+              <li>Adobe Experience Manager</li>
+              <li><img class="tech-ic" src="https://api.iconify.design/simple-icons/webpack.svg?color=%23c8c8d2" alt="" loading="lazy" width="16" height="16">Webpack</li>
+              <li><img class="tech-ic" src="https://api.iconify.design/simple-icons/git.svg?color=%23c8c8d2" alt="" loading="lazy" width="16" height="16">Git / Bitbucket</li>
+              <li><img class="tech-ic" src="https://api.iconify.design/simple-icons/jira.svg?color=%23c8c8d2" alt="" loading="lazy" width="16" height="16">Jira</li>
             </ul>
           </div>
           <div class="skill-cat" data-reveal-item>
             <p class="cat-label">Design &amp; UX</p>
             <ul>
-              <li>Figma</li><li>Adobe XD</li><li>Responsive Design</li><li>UX / UI</li><li>Photoshop</li>
+              <li><img class="tech-ic" src="https://api.iconify.design/simple-icons/figma.svg?color=%23c8c8d2" alt="" loading="lazy" width="16" height="16">Figma</li>
+              <li>Adobe XD</li>
+              <li>Responsive Design</li>
+              <li>UX / UI</li>
+              <li>Photoshop</li>
             </ul>
           </div>
           <div class="skill-cat" data-reveal-item>
             <p class="cat-label">Process</p>
             <ul>
-              <li>Agile / Scrum</li><li>Requirement Engineering</li><li>System Analysis &amp; Design</li><li>QA &amp; Testing</li>
+              <li>Agile / Scrum</li>
+              <li>Requirement Engineering</li>
+              <li>System Analysis &amp; Design</li>
+              <li>QA &amp; Testing</li>
             </ul>
           </div>
           <div class="skill-cat" data-reveal-item>
             <p class="cat-label">Cloud &amp; Other</p>
             <ul>
-              <li>Microsoft Azure</li><li>n8n AI Workflows</li><li>PWA</li><li>Python</li><li>COBOL (legacy)</li>
+              <li><img class="tech-ic" src="https://api.iconify.design/simple-icons/n8n.svg?color=%23c8c8d2" alt="" loading="lazy" width="16" height="16">n8n AI Workflows</li>
+              <li>Microsoft Azure</li>
+              <li>PWA</li>
+              <li><img class="tech-ic" src="https://api.iconify.design/simple-icons/python.svg?color=%23c8c8d2" alt="" loading="lazy" width="16" height="16">Python</li>
+              <li>COBOL (legacy)</li>
             </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- EXPERIENCE -->
-    <section id="projects" class="section">
-      <div class="container-fluid">
-        <div class="section-head">
-          <p class="text-eyebrow" data-reveal>03 · Experience</p>
-          <h2 class="text-display" data-section-heading data-split="words">
-            Selected work
-          </h2>
-        </div>
+    <!-- EXPERIENCE — horizontal scroll -->
+    <section id="projects" class="section-horizontal">
+      <DecorShapes variant="projects" />
+      <!-- Heading sits as absolute overlay — does not scroll with cards -->
+      <div class="container-fluid h-head">
+        <p class="text-eyebrow" data-reveal>03 · Experience</p>
+        <h2 class="text-display" data-section-heading data-split="words">
+          Selected work
+        </h2>
+        <p class="h-hint">Scroll →</p>
+      </div>
 
-        <div class="timeline" data-reveal-group>
+      <div class="timeline horizontal-track" data-reveal-group>
           <article class="role" data-reveal-item>
             <p class="role-period">Jan 2024 — Apr 2025</p>
             <h3 class="role-org">Beyondsoft</h3>
@@ -230,11 +292,12 @@
             <p class="role-stack">COBOL · Android · ERP</p>
           </article>
         </div>
-      </div>
     </section>
 
     <!-- CONTACT -->
     <section id="contact" class="section">
+      <ParticleGlobe />
+      <DecorShapes variant="contact" />
       <div class="container-fluid">
         <div class="section-head">
           <p class="text-eyebrow" data-reveal>04 · Contact</p>
@@ -244,17 +307,17 @@
         </div>
 
         <div class="contact-grid" data-reveal-group>
-          <a class="contact-card" href="mailto:KienYim@gmail.com" data-reveal-item>
+          <a class="contact-card" href="mailto:chikkien.yim@tetrasparks.io" data-reveal-item>
             <p class="cc-label">Email</p>
-            <p class="cc-value">KienYim@gmail.com</p>
+            <p class="cc-value">chikkien.yim@tetrasparks.io</p>
           </a>
           <div class="contact-card" data-reveal-item>
             <p class="cc-label">Location</p>
             <p class="cc-value">Kuala Lumpur, Malaysia</p>
           </div>
-          <a class="contact-card" href="https://github.com/" target="_blank" rel="noopener" data-reveal-item>
+          <a class="contact-card" href="https://github.com/kienyim" target="_blank" rel="noopener" data-reveal-item>
             <p class="cc-label">GitHub</p>
-            <p class="cc-value">github.com/<span class="muted">your-username</span></p>
+            <p class="cc-value">github.com/kienyim</p>
           </a>
           <a class="contact-card" href="#" target="_blank" rel="noopener" data-reveal-item>
             <p class="cc-label">LinkedIn</p>
@@ -268,8 +331,8 @@
           of working days.
         </p>
 
-        <a href="mailto:KienYim@gmail.com" class="huge-email" data-reveal>
-          KienYim<span class="at">@</span>gmail.com
+        <a href="mailto:chikkien.yim@tetrasparks.io" class="huge-email" data-reveal>
+          chikkien.yim<span class="at">@</span>tetrasparks.io
         </a>
       </div>
     </section>
@@ -290,6 +353,109 @@
   align-items: center;
   position: relative;
   padding: 12vh 0 6vh;
+}
+
+/* Two-column hero row */
+.hero-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 4rem;
+  width: 100%;
+}
+@media (max-width: 767px) {
+  .hero-row { flex-direction: column-reverse; gap: 2rem; }
+  .hero-graphic { padding-right: 0; max-width: 100%; }
+  .code-window { max-width: 100%; font-size: 0.7rem; }
+  .hero-cont { flex: none; width: 100%; max-width: 100%; }
+}
+
+.hero-cont {
+  flex: 0 0 50%;
+  max-width: 550px;
+}
+
+.hero-graphic {
+  flex: 1 1 50%;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding-right: clamp(0px, 4vw, 60px);
+}
+
+/* Code window graphic */
+.code-window {
+  width: 100%;
+  max-width: 460px;
+  background: #0d0d0f;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.04);
+  position: relative;
+  animation: codeFloat 6s ease-in-out infinite;
+}
+@keyframes codeFloat {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-12px); }
+}
+
+.code-window-bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 16px;
+  background: rgba(255,255,255,0.03);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.win-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+.win-red    { background: #ff5f57; }
+.win-yellow { background: #febc2e; }
+.win-green  { background: #28c840; }
+
+.code-block {
+  margin: 0;
+  padding: 24px 28px 28px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: clamp(0.72rem, 1.1vw, 0.85rem);
+  line-height: 1.75;
+  color: #c8c8d2;
+  overflow-x: auto;
+  white-space: pre;
+  tab-size: 2;
+}
+.code-block code { display: block; }
+
+/* Syntax token colours */
+.ct { color: #c792ea; }  /* keyword / const / async */
+.cv { color: #82aaff; }  /* variable name / function name */
+.co { color: #89ddff; }  /* operator */
+.ck { color: #f07178; }  /* object key */
+.cs { color: #c3e88d; }  /* string */
+.cn { color: #f78c6c; }  /* number / boolean */
+.cp { color: #89ddff; }  /* punctuation */
+.cc { color: #546e7a; font-style: italic; }  /* comment */
+
+/* Blinking cursor */
+.code-cursor {
+  position: absolute;
+  bottom: 26px;
+  left: 28px;
+  width: 8px;
+  height: 1.1em;
+  background: #f4a949;
+  border-radius: 1px;
+  opacity: 0.85;
+  animation: blink 1.1s step-end infinite;
+  margin-left: calc(10ch);
+}
+@keyframes blink {
+  0%, 100% { opacity: 0.85; }
+  50%       { opacity: 0; }
 }
 .availability {
   display: inline-flex;
@@ -351,7 +517,7 @@
 }
 .btn-primary {
   background: #f4a949;
-  color: #0a0a0a;
+  color: #141416;
 }
 .btn-primary:hover {
   background: #fbbf6b;
@@ -359,7 +525,7 @@
 }
 .btn-ghost {
   background: rgba(255,255,255,0.04);
-  color: #f0f0f2;
+  color: #f0f8ff;
   border: 1px solid rgba(255,255,255,0.1);
 }
 .btn-ghost:hover {
@@ -389,6 +555,33 @@
   50%       { transform: translate(-50%, 8px); opacity: 1; }
 }
 
+/* Vertical snap sections */
+.hero,
+#about,
+#skills,
+#contact {
+  height: 100vh;
+  overflow: hidden;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/* Projects: native horizontal scroll-snap, no CSS vertical snap (JS handles it) */
+#projects {
+  height: 100vh;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  position: relative;
+}
+#projects::-webkit-scrollbar { display: none; }
+
+.footer { scroll-snap-align: none; }
+
 .section-head { margin-bottom: 4rem; }
 .section-head .text-eyebrow { display: block; margin-bottom: 22px; }
 
@@ -400,12 +593,15 @@
   margin-bottom: 4rem;
 }
 .about-copy p {
-  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+  font-size: 1rem;
   line-height: 1.65;
-  color: rgba(220,220,232,0.85);
+  letter-spacing: 0.06em;
+  font-weight: 300;
+  color: rgba(240,248,255,0.7);
 }
+@media (min-width: 992px) { .about-copy p { font-size: 1.25rem; } }
 .about-copy strong {
-  color: #f0f0f2;
+  color: #f0f8ff;
   font-weight: 600;
 }
 
@@ -461,13 +657,16 @@
 
 .skill-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: 1px;
   background: rgba(255,255,255,0.06);
   border: 1px solid rgba(255,255,255,0.06);
 }
+@media (max-width: 980px) {
+  .skill-grid { grid-template-columns: repeat(2, 1fr); }
+}
 .skill-cat {
-  background: #0a0a0a;
+  background: #141416;
   padding: 30px 28px;
   transition: background 0.3s ease;
 }
@@ -493,6 +692,16 @@
   color: #f4a949;
   padding-left: 6px;
 }
+.tech-ic {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-right: 9px;
+  vertical-align: -2px;
+  opacity: 0.75;
+  transition: opacity 0.2s ease;
+}
+.skill-cat li:hover .tech-ic { opacity: 1; }
 
 .timeline { display: flex; flex-direction: column; }
 .role {
@@ -519,7 +728,7 @@
   font-weight: 800;
   letter-spacing: -0.03em;
   margin: 0 0 4px;
-  color: #f0f0f2;
+  color: #f0f8ff;
 }
 .role-title {
   font-size: 1rem;
@@ -534,7 +743,7 @@
   max-width: 780px;
   margin: 0 0 14px;
 }
-.role-body strong { color: #f0f0f2; font-weight: 600; }
+.role-body strong { color: #f0f8ff; font-weight: 600; }
 .role-stack {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.78rem;
@@ -572,7 +781,7 @@
 }
 .cc-value {
   font-size: 1.05rem;
-  color: #f0f0f2;
+  color: #f0f8ff;
 }
 .muted { color: #8a8a92; }
 
@@ -614,12 +823,106 @@
   color: #8a8a92;
 }
 
+/* ============ HORIZONTAL SCROLL — Experience section ============ */
+.section-horizontal {
+  height: 100vh;
+  padding: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  position: relative;
+}
+.h-head {
+  position: absolute;
+  top: clamp(40px, 8vh, 80px);
+  left: 0;
+  right: 0;
+  z-index: 10;
+  pointer-events: none;
+  padding: 0 clamp(24px, 5vw, 64px);
+  margin-bottom: 0;
+}
+.h-head .text-display { margin: 0; }
+.h-hint {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #f4a949;
+  margin-top: 24px;
+  animation: nudgeRight 2s ease-in-out infinite;
+}
+@keyframes nudgeRight {
+  0%, 100% { transform: translateX(0); opacity: 0.8; }
+  50%       { transform: translateX(10px); opacity: 1; }
+}
+
+.timeline.horizontal-track {
+  display: flex;
+  flex-direction: row;
+  gap: 0;
+  padding: 0;
+  width: max-content;
+  height: 100%;
+}
+
+.timeline.horizontal-track .role {
+  flex: 0 0 100vw;
+  width: 100vw;
+  height: 100%;
+  padding: clamp(140px, 22vh, 200px) clamp(48px, 8vw, 120px) clamp(60px, 8vh, 100px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  border-left: 1px solid rgba(255,255,255,0.06);
+  border-radius: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  transition: border-color 0.3s ease;
+}
+.timeline.horizontal-track .role:first-child { border-left: none; }
+.timeline.horizontal-track .role:hover {
+  border-color: rgba(244,169,73,0.3);
+}
+.timeline.horizontal-track .role-body {
+  max-width: 680px;
+}
+
 @media (max-width: 800px) {
   .about-grid { grid-template-columns: 1fr; gap: 3rem; }
   .about-meta { grid-template-columns: 1fr; gap: 1.75rem; }
   .stats { grid-template-columns: 1fr 1fr; }
+  .skill-grid { grid-template-columns: 1fr; }
   .contact-grid { grid-template-columns: 1fr; }
   .footer-inner { flex-direction: column; gap: 10px; }
   .role:hover { padding-left: 0; }
+
+  /* Mobile fallback: revert horizontal section to vertical */
+  .section-horizontal {
+    height: auto !important;
+    overflow: visible !important;
+    scroll-snap-align: none;
+    padding: clamp(80px, 14vh, 180px) 0;
+  }
+  .timeline.horizontal-track {
+    flex-direction: column;
+    width: 100%;
+    padding: 0 clamp(24px, 5vw, 64px);
+    gap: 0;
+  }
+  .timeline.horizontal-track .role {
+    flex: 1 1 auto;
+    background: transparent;
+    border: none;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    border-radius: 0;
+    padding: 30px 0;
+  }
+  .timeline.horizontal-track .role:last-child {
+    margin-right: 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .h-hint { display: none; }
 }
 </style>

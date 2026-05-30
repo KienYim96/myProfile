@@ -1,68 +1,65 @@
 <template>
   <NuxtRouteAnnouncer />
+  <AnimatedBg />
+  <SideRails />
+  <MobileNav />
   <NuxtPage />
 </template>
 
 <script setup lang="ts">
 import { onMounted, onBeforeUnmount } from 'vue'
 
-let lenis: any = null
 let rafId = 0
 let mouseFn: ((e: MouseEvent) => void) | null = null
+let wheelRedirectFn: ((e: WheelEvent) => void) | null = null
+let scrollTriggerRef: any = null
 
 onMounted(async () => {
-  const { default: Lenis } = await import('lenis')
   const gsapMod = await import('gsap')
   const { ScrollTrigger } = await import('gsap/ScrollTrigger')
   const gsap = (gsapMod as any).gsap || (gsapMod as any).default
   gsap.registerPlugin(ScrollTrigger)
+  scrollTriggerRef = ScrollTrigger
 
-  lenis = new Lenis({
-    duration: 1.15,
-    easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-    smoothWheel: true,
-    wheelMultiplier: 1,
-    touchMultiplier: 1.5
-  })
-
-  lenis.on('scroll', (e: any) => {
-    ScrollTrigger.update()
-    const limit = e.limit || (document.documentElement.scrollHeight - window.innerHeight)
-    const pct = limit > 0 ? (e.scroll / limit) : 0
+  // Track scroll progress for the top progress bar
+  const onScroll = () => {
+    const scrolled = window.scrollY
+    const total = document.documentElement.scrollHeight - window.innerHeight
+    const pct = total > 0 ? scrolled / total : 0
     document.documentElement.style.setProperty('--scroll-pct', String(pct))
-  })
-
-  const raf = (time: number) => {
-    lenis.raf(time)
-    rafId = requestAnimationFrame(raf)
+    ScrollTrigger.update()
   }
-  rafId = requestAnimationFrame(raf)
+  window.addEventListener('scroll', onScroll, { passive: true })
 
   requestAnimationFrame(() => {
+    // ── Word / letter split ───────────────────────────────────────────
     document.querySelectorAll<HTMLElement>('[data-split="words"]').forEach((el) => {
       if (el.dataset.splitDone === '1') return
-      const text = el.textContent ?? ''
+      const text = (el.textContent ?? '').trim()
       el.innerHTML = text
         .split(/\s+/)
-        .map((w) => `<span class="word-wrap"><span class="word">${w}</span></span>`)
+        .filter(Boolean)
+        .map((w) => {
+          const letters = w.split('').map((c) => `<span class="letter">${c}</span>`).join('')
+          return `<span class="word-wrap"><span class="word">${letters}</span></span>`
+        })
         .join(' ')
       el.dataset.splitDone = '1'
     })
 
+    // ── Hero entrance ─────────────────────────────────────────────────
     const heroWords = document.querySelectorAll('[data-hero-words] .word')
     if (heroWords.length) {
       gsap.from(heroWords, { yPercent: 110, opacity: 0, duration: 1.1, stagger: 0.06, ease: 'expo.out', delay: 0.15 })
     }
-
     const heroSub = document.querySelector('[data-hero-sub]')
     if (heroSub) gsap.from(heroSub, { y: 28, opacity: 0, duration: 0.9, ease: 'expo.out', delay: 0.65 })
-
     const heroTag = document.querySelector('[data-hero-tag]')
     if (heroTag) gsap.from(heroTag, { y: 24, opacity: 0, duration: 0.8, ease: 'expo.out', delay: 0.85 })
-
     const heroCta = document.querySelector('[data-hero-cta]')
     if (heroCta) gsap.from(heroCta, { y: 24, opacity: 0, duration: 0.8, ease: 'expo.out', delay: 1.05 })
 
+    // ── Scroll-triggered reveals ──────────────────────────────────────
     document.querySelectorAll('[data-section-heading]').forEach((heading) => {
       const words = (heading as HTMLElement).querySelectorAll('.word')
       if (!words.length) return
@@ -71,14 +68,12 @@ onMounted(async () => {
         scrollTrigger: { trigger: heading, start: 'top 85%', toggleActions: 'play none none none' }
       })
     })
-
     document.querySelectorAll('[data-reveal]').forEach((el) => {
       gsap.from(el, {
         y: 36, opacity: 0, duration: 0.85, ease: 'expo.out',
         scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none none' }
       })
     })
-
     document.querySelectorAll('[data-reveal-group]').forEach((group) => {
       const items = (group as HTMLElement).querySelectorAll('[data-reveal-item]')
       if (!items.length) return
@@ -87,7 +82,6 @@ onMounted(async () => {
         scrollTrigger: { trigger: group, start: 'top 88%', toggleActions: 'play none none none' }
       })
     })
-
     document.querySelectorAll<HTMLElement>('[data-counter]').forEach((el) => {
       const target = parseInt(el.dataset.counter || '0')
       if (!target) return
@@ -100,8 +94,46 @@ onMounted(async () => {
       })
     })
 
+    // Horizontal scroll handled natively via CSS on #projects
+
     ScrollTrigger.refresh()
   })
+
+  // ── Projects horizontal wheel redirect ─────────────────────────────
+  // When #projects is snapped to the top, vertical wheel is redirected
+  // to card-by-card horizontal scrolling within the section.
+  // At the start/end of cards the event falls through to the CSS y-snap.
+  let hScrolling = false
+  const projectsEl = document.getElementById('projects')
+
+  wheelRedirectFn = (e: WheelEvent) => {
+    if (!projectsEl) return
+    const rect = projectsEl.getBoundingClientRect()
+    if (Math.abs(rect.top) > 5) return  // not snapped to this section
+
+    const cardWidth = projectsEl.clientWidth
+    const scrollLeft = projectsEl.scrollLeft
+    const maxScroll = projectsEl.scrollWidth - projectsEl.clientWidth
+    const atEnd   = scrollLeft >= maxScroll - 5
+    const atStart = scrollLeft <= 5
+
+    if (atEnd   && e.deltaY > 0) return  // fall through → snap to contact
+    if (atStart && e.deltaY < 0) return  // fall through → snap to skills
+
+    e.preventDefault()
+    if (hScrolling) return
+
+    const currentCard = Math.round(scrollLeft / cardWidth)
+    const numCards = Math.round((projectsEl.scrollWidth) / cardWidth)
+    const dir = e.deltaY > 0 ? 1 : -1
+    const nextCard = Math.max(0, Math.min(numCards - 1, currentCard + dir))
+
+    hScrolling = true
+    projectsEl.scrollTo({ left: nextCard * cardWidth, behavior: 'smooth' })
+    setTimeout(() => { hScrolling = false }, 800)
+  }
+
+  window.addEventListener('wheel', wheelRedirectFn, { passive: false })
 
   mouseFn = (e: MouseEvent) => {
     document.documentElement.style.setProperty('--mx', `${e.clientX}px`)
@@ -112,7 +144,8 @@ onMounted(async () => {
 
 onBeforeUnmount(() => {
   if (rafId) cancelAnimationFrame(rafId)
-  lenis?.destroy()
+  scrollTriggerRef?.getAll().forEach((t: any) => t.kill())
   if (mouseFn) window.removeEventListener('mousemove', mouseFn)
+  if (wheelRedirectFn) window.removeEventListener('wheel', wheelRedirectFn)
 })
 </script>

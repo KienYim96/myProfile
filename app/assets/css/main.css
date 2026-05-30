@@ -7,25 +7,28 @@
    ============================================================ */
 @layer base {
   html {
-    background: #0a0a0a;
+    background: #141416;
     color-scheme: dark;
-    scroll-behavior: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: y mandatory;
+    overscroll-behavior: none;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
   }
   body {
-    background: #0a0a0a;
-    color: #f0f0f2;
+    background: #141416;
+    color: #f0f8ff;
     font-family: 'Source Sans Pro', system-ui, sans-serif;
     overflow-x: hidden;
+    overscroll-behavior: none;
   }
   ::selection {
     background: rgba(244, 169, 73, 0.25);
     color: #fff;
   }
   ::-webkit-scrollbar { width: 4px; height: 4px; }
-  ::-webkit-scrollbar-track { background: #0a0a0a; }
+  ::-webkit-scrollbar-track { background: #141416; }
   ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
   ::-webkit-scrollbar-thumb:hover { background: rgba(244,169,73,0.4); }
 }

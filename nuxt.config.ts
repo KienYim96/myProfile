@@ -13,7 +13,7 @@ export default defineNuxtConfig({
       meta: [
         { name: 'description', content: 'Full-Stack Developer · Vue + Laravel · 5 years shipping healthcare, fintech, and brand-marketing web applications across Malaysia & Singapore.' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: 'theme-color', content: '#0a0a0a' },
+        { name: 'theme-color', content: '#141416' },
         { name: 'author', content: 'Yim Chik Kien' },
         { property: 'og:title', content: 'Yim Chik Kien — Full-Stack Developer' },
         { property: 'og:description', content: 'Vue + Laravel · 5 years · KL / Singapore' },

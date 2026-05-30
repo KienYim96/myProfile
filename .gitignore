@@ -34,3 +34,9 @@ CLAUDE.md
 # Standalone pages — content already in app/pages/index.vue
 about.md
 contact.md
+
+# dvlpr.pro reference copy — local only, not for repo
+sample/
+
+# Lock file duplicates (keep only pnpm-lock.yaml)
+package-lock.json
