@@ -173,7 +173,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
 .overlay-link:hover { padding-left: 8px; }
 .overlay-link-num {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.65rem;
+  font-size: 0.7rem;
   letter-spacing: 0.18em;
   color: #f4a949;
   flex-shrink: 0;

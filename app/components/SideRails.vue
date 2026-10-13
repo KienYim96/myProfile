@@ -15,7 +15,7 @@
 
   <!-- RIGHT RAIL — scrollspy section nav -->
   <div class="rail rail-right">
-    <nav class="side-nav">
+    <nav class="side-nav" aria-label="Sections">
       <a
         v-for="s in sections"
         :key="s.id"
@@ -138,7 +138,7 @@ onBeforeUnmount(() => {
 }
 .dot-label {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.62rem;
+  font-size: 0.7rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: #8a8a92;

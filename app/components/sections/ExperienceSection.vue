@@ -1,5 +1,5 @@
 <template>
-  <section id="projects" class="section-horizontal">
+  <section id="projects" class="section-horizontal" aria-label="Work experience">
     <DecorShapes variant="projects" />
     <!-- Heading sits as absolute overlay — does not scroll with cards -->
     <div class="container-fluid h-head">
@@ -7,47 +7,82 @@
       <h2 class="text-display" data-section-heading data-split="words">
         Selected work
       </h2>
-      <p class="h-hint">Scroll →</p>
+      <div class="h-nav">
+        <button type="button" class="h-btn" aria-label="Previous role" :disabled="index === 0" @click="goTo(index - 1, true)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        </button>
+        <p class="h-count" aria-live="polite">
+          <span class="sr-only">Role </span>{{ pad(index + 1) }} <span aria-hidden="true">/</span><span class="sr-only">of</span> {{ pad(roles.length) }}
+        </p>
+        <button type="button" class="h-btn" aria-label="Next role" :disabled="index === roles.length - 1" @click="goTo(index + 1, true)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <div class="h-dots">
+          <button
+            v-for="(role, i) in roles"
+            :key="role.org"
+            type="button"
+            class="h-dot"
+            :class="{ active: i === index }"
+            :aria-label="role.org"
+            :aria-current="i === index ? 'true' : undefined"
+            @click="goTo(i, true)"
+          />
+        </div>
+      </div>
     </div>
 
-    <div class="timeline horizontal-track" data-reveal-group>
-      <article v-for="role in roles" :key="role.org" class="role" data-reveal-item>
-        <img
-          v-if="role.logo"
-          class="role-logo"
-          :class="{ 'role-logo--color': role.logoKeepColor, 'role-logo--square': role.logoSquare }"
-          :src="role.logo"
-          :alt="role.org"
-          loading="lazy"
-        />
-        <p class="role-period">{{ role.period }}</p>
-        <h3 class="role-org">{{ role.org }}</h3>
-        <p class="role-title">{{ role.title }}</p>
-        <p class="role-body"><RichText :text="role.body" /></p>
-        <p class="role-stack">{{ role.stack.join(' · ') }}</p>
-      </article>
+    <!-- Inner scroller: the heading/nav overlay stays put while cards scroll -->
+    <div ref="scroller" class="h-scroller">
+      <div class="timeline horizontal-track" data-reveal-group>
+        <article v-for="role in roles" :key="role.org" class="role" tabindex="-1" data-reveal-item>
+          <img
+            v-if="role.logo"
+            class="role-logo"
+            :class="{ 'role-logo--color': role.logoKeepColor, 'role-logo--square': role.logoSquare }"
+            :src="role.logo"
+            :alt="role.org"
+            loading="lazy"
+          />
+          <p class="role-period">{{ role.period }}</p>
+          <h3 class="role-org">{{ role.org }}</h3>
+          <p class="role-title">{{ role.title }}</p>
+          <p class="role-body"><RichText :text="role.body" /></p>
+          <p class="role-stack">{{ role.stack.join(' · ') }}</p>
+        </article>
+      </div>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
+import { ref } from 'vue'
 import { roles } from '~/data/profile'
+
+const scroller = ref<HTMLElement | null>(null)
+const { index, goTo } = useHorizontalExperience(scroller, roles.length)
+const pad = (n: number) => String(n).padStart(2, '0')
 </script>
 
 <style scoped>
-/* Projects: native horizontal scroll-snap, no CSS vertical snap (JS handles it) */
 #projects {
   height: 100vh;
+  overflow: hidden;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  position: relative;
+}
+
+/* Native horizontal scroll-snap; vertical wheel → cards is handled in JS */
+.h-scroller {
+  height: 100%;
   overflow-x: auto;
   overflow-y: hidden;
   scroll-snap-type: x mandatory;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
   scrollbar-width: none;
   -ms-overflow-style: none;
-  position: relative;
 }
-#projects::-webkit-scrollbar { display: none; }
+.h-scroller::-webkit-scrollbar { display: none; }
 
 .timeline { display: flex; flex-direction: column; }
 .role {
@@ -125,8 +160,7 @@ import { roles } from '~/data/profile'
 .section-horizontal {
   height: 100vh;
   padding: 0;
-  overflow-x: auto;
-  overflow-y: hidden;
+  overflow: hidden;
   position: relative;
 }
 .h-head {
@@ -140,19 +174,54 @@ import { roles } from '~/data/profile'
   margin-bottom: 0;
 }
 .h-head .text-display { margin: 0; }
-.h-hint {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.7rem;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-  color: var(--c-accent);
+.h-nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
   margin-top: 24px;
-  animation: nudgeRight 2s ease-in-out infinite;
+  pointer-events: auto;
 }
-@keyframes nudgeRight {
-  0%, 100% { transform: translateX(0); opacity: 0.8; }
-  50%       { transform: translateX(10px); opacity: 1; }
+.h-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.03);
+  color: var(--c-accent);
+  cursor: pointer;
+  transition: border-color 0.25s ease, background 0.25s ease, opacity 0.25s ease;
 }
+.h-btn:hover:not(:disabled) {
+  border-color: rgba(244,169,73,0.5);
+  background: rgba(244,169,73,0.08);
+}
+.h-btn:disabled { opacity: 0.3; cursor: default; }
+.h-count {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  color: var(--c-accent);
+  margin: 0;
+  min-width: 6.5ch;
+  text-align: center;
+}
+.h-dots { display: flex; gap: 8px; margin-left: 10px; }
+.h-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.2);
+  cursor: pointer;
+  transition: width 0.3s ease, background 0.3s ease;
+}
+.h-dot:hover { background: rgba(255,255,255,0.45); }
+.h-dot.active { width: 22px; background: var(--c-accent); }
+.role:focus { outline: none; }
 
 .timeline.horizontal-track {
   display: flex;
@@ -200,8 +269,12 @@ import { roles } from '~/data/profile'
   #projects {
     height: auto !important;
     overflow: visible !important;
-    scroll-snap-type: none;
     scroll-snap-align: none;
+  }
+  .h-scroller {
+    height: auto;
+    overflow: visible;
+    scroll-snap-type: none;
   }
   .timeline.horizontal-track {
     flex-direction: column;
@@ -224,7 +297,7 @@ import { roles } from '~/data/profile'
     margin-right: 0;
     border-bottom: 1px solid rgba(255,255,255,0.08);
   }
-  .h-hint { display: none; }
+  .h-nav { display: none; }
   .h-head { position: static; padding: 0 clamp(24px, 5vw, 64px); margin-bottom: 2rem; }
 }
 </style>

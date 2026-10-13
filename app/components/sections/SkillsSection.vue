@@ -59,7 +59,7 @@ import { skillGroups } from '~/data/profile'
 .skill-cat:hover { background: #141414; }
 .cat-label {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.6rem;
+  font-size: 0.7rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--c-accent);

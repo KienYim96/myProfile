@@ -105,7 +105,7 @@ import { about, fill, meta, stats } from '~/data/profile'
 }
 .meta-label {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.65rem;
+  font-size: 0.7rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--c-muted);
