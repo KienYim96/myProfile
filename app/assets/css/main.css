@@ -5,6 +5,16 @@
 /* ============================================================
    BASE — dvlpr.pro dark canvas
    ============================================================ */
+/* Shared colour tokens */
+:root {
+  --c-bg: #141416;
+  --c-text: #f0f8ff;
+  --c-secondary: #c8c8d2;
+  --c-muted: #8a8a92;
+  --c-accent: #f4a949;
+  --c-accent-hover: #fbbf6b;
+}
+
 @layer base {
   html {
     background: #141416;
@@ -194,3 +204,10 @@ body::after {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ============================================================
+   SECTIONS — shared across section components
+   ============================================================ */
+.section-head { margin-bottom: 4rem; }
+.section-head .text-eyebrow { display: block; margin-bottom: 22px; }
+.muted { color: var(--c-muted); }
