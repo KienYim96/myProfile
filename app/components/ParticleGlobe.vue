@@ -10,6 +10,10 @@ import { onMounted, onBeforeUnmount, ref } from 'vue'
 const canvas = ref<HTMLCanvasElement | null>(null)
 let animId = 0
 let renderer: any = null
+let scene: any = null
+let observer: IntersectionObserver | null = null
+let disposed = false
+const cleanups: Array<() => void> = []
 
 // Lat/lng → 3D point on sphere surface
 function latLngToVec3(lat: number, lng: number, r: number) {
@@ -22,13 +26,13 @@ function latLngToVec3(lat: number, lng: number, r: number) {
   }
 }
 
-onMounted(async () => {
-  if (!canvas.value) return
-  const el = canvas.value
+async function init(el: HTMLCanvasElement) {
   const THREE = await import('three')
+  if (disposed) return
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
   // ── Scene setup ────────────────────────────────────────────────────
-  const scene  = new THREE.Scene()
+  scene = new THREE.Scene()
   const camera = new THREE.PerspectiveCamera(45, el.clientWidth / el.clientHeight, 0.1, 1000)
   camera.position.z = 2.6
 
@@ -39,7 +43,8 @@ onMounted(async () => {
 
   // ── Earth sphere ───────────────────────────────────────────────────
   const loader  = new THREE.TextureLoader()
-  const texture = await new Promise<any>(resolve => loader.load('/earthlights1k.jpg', resolve))
+  const texture = await new Promise<any>(resolve => loader.load('/earthlights1k.webp', resolve))
+  if (disposed) { texture.dispose(); return }
   const earth   = new THREE.Mesh(
     new THREE.SphereGeometry(1, 64, 64),
     new THREE.MeshPhongMaterial({ map: texture, specular: new THREE.Color(0x222222), shininess: 10 })
@@ -77,6 +82,8 @@ onMounted(async () => {
   earth.rotation.y = -(101.687 + 180) * (Math.PI / 180) + Math.PI
   earth.rotation.x = -3.139 * (Math.PI / 180)
 
+  const render = () => renderer.render(scene, camera)
+
   // ── Drag interaction ───────────────────────────────────────────────
   let isDragging  = false
   let prevX = 0, prevY = 0
@@ -101,6 +108,8 @@ onMounted(async () => {
     earth.rotation.x = Math.max(-Math.PI / 2.5, Math.min(Math.PI / 2.5, earth.rotation.x))
     prevX = e.clientX
     prevY = e.clientY
+    // No render loop under reduced motion — redraw on drag instead
+    if (reducedMotion) render()
   }
   const onPointerUp = () => { isDragging = false }
 
@@ -110,6 +119,12 @@ onMounted(async () => {
   el.addEventListener('pointermove', onPointerMove)
   el.addEventListener('pointerup',   onPointerUp)
   el.addEventListener('pointerleave', onPointerUp)
+  cleanups.push(() => {
+    el.removeEventListener('pointerdown', onPointerDown)
+    el.removeEventListener('pointermove', onPointerMove)
+    el.removeEventListener('pointerup',   onPointerUp)
+    el.removeEventListener('pointerleave', onPointerUp)
+  })
 
   // ── Resize ─────────────────────────────────────────────────────────
   const onResize = () => {
@@ -119,8 +134,15 @@ onMounted(async () => {
     camera.aspect = w / h
     camera.updateProjectionMatrix()
     renderer.setSize(el.clientWidth, el.clientHeight)
+    render()
   }
   window.addEventListener('resize', onResize, { passive: true })
+  cleanups.push(() => window.removeEventListener('resize', onResize))
+
+  if (reducedMotion) {
+    render()
+    return
+  }
 
   // ── Render loop ────────────────────────────────────────────────────
   let haloScale = 1, haloDir = 1
@@ -129,7 +151,7 @@ onMounted(async () => {
 
     if (!isDragging) {
       // Auto-rotate + inertia decay when released
-      earth.rotation.y += isDragging ? 0 : (velX *= 0.95) || 0.0008
+      earth.rotation.y += (velX *= 0.95) || 0.0008
       earth.rotation.x += (velY *= 0.95)
       earth.rotation.x = Math.max(-Math.PI / 2.5, Math.min(Math.PI / 2.5, earth.rotation.x))
     }
@@ -140,13 +162,51 @@ onMounted(async () => {
     halo.scale.setScalar(haloScale)
     haloMat.opacity = 0.3 * (1 - (haloScale - 1) / 0.9)
 
-    renderer.render(scene, camera)
+    render()
   }
-  tick()
+
+  // Only animate while on-screen and the tab is visible
+  let onScreen = false
+  const start = () => { if (!animId && onScreen && !document.hidden) tick() }
+  const stop  = () => { cancelAnimationFrame(animId); animId = 0 }
+
+  const visObserver = new IntersectionObserver(([entry]) => {
+    onScreen = !!entry?.isIntersecting
+    onScreen ? start() : stop()
+  })
+  visObserver.observe(el)
+  const onVisibility = () => (document.hidden ? stop() : start())
+  document.addEventListener('visibilitychange', onVisibility)
+  cleanups.push(() => {
+    stop()
+    visObserver.disconnect()
+    document.removeEventListener('visibilitychange', onVisibility)
+  })
+}
+
+onMounted(() => {
+  if (!canvas.value) return
+  const el = canvas.value
+  // Defer loading three.js until the contact section approaches the viewport
+  observer = new IntersectionObserver(([entry]) => {
+    if (!entry?.isIntersecting) return
+    observer?.disconnect()
+    observer = null
+    init(el)
+  }, { rootMargin: '200px 0px' })
+  observer.observe(el)
 })
 
 onBeforeUnmount(() => {
+  disposed = true
+  observer?.disconnect()
   cancelAnimationFrame(animId)
+  cleanups.forEach(fn => fn())
+  scene?.traverse((obj: any) => {
+    obj.geometry?.dispose()
+    const mats = Array.isArray(obj.material) ? obj.material : obj.material ? [obj.material] : []
+    mats.forEach((m: any) => { m.map?.dispose(); m.dispose() })
+  })
   renderer?.dispose()
 })
 </script>

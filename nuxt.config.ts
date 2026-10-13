@@ -43,8 +43,7 @@ export default defineNuxtConfig({
         output: {
           manualChunks: {
             'three': ['three'],
-            'gsap':  ['gsap'],
-            'lenis': ['lenis']
+            'gsap':  ['gsap']
           }
         }
       }

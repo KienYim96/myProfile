@@ -70,9 +70,7 @@ function navTo(id: string) {
   setTimeout(() => {
     const el = document.getElementById(id)
     if (!el) return
-    const lenis = (window as any).__lenis
-    if (lenis?.scrollTo) lenis.scrollTo(el, { offset: 0 })
-    else el.scrollIntoView({ behavior: 'smooth' })
+    el.scrollIntoView({ behavior: 'smooth' })
   }, 300)
 }
 

@@ -48,9 +48,7 @@ let scrollFn: (() => void) | null = null
 function goTo(id: string) {
   const el = document.getElementById(id)
   if (!el) return
-  const lenis = (window as any).__lenis
-  if (lenis?.scrollTo) lenis.scrollTo(el, { offset: 0 })
-  else el.scrollIntoView({ behavior: 'smooth' })
+  el.scrollIntoView({ behavior: 'smooth' })
 }
 
 // Position-based scrollspy: the last section whose top has crossed

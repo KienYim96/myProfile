@@ -2,37 +2,37 @@
   <div class="decor-wrap" aria-hidden="true">
     <!-- Hero variant -->
     <template v-if="variant === 'hero'">
-      <img class="d-dots-decor" src="/side-dots.png" alt="" loading="lazy" />
-      <img class="d-romb1" src="/purple_romb1.png" alt="" loading="lazy" />
-      <img class="d-sphere d-sphere-hero" src="/sphere_lg.png" alt="" loading="lazy" />
+      <img class="d-dots-decor" src="/side-dots.webp" alt="" loading="lazy" />
+      <img class="d-romb1" src="/purple_romb1.webp" alt="" loading="lazy" />
+      <img class="d-sphere d-sphere-hero" src="/sphere_lg.webp" alt="" loading="lazy" />
     </template>
 
     <!-- About variant -->
     <template v-else-if="variant === 'about'">
-      <img class="d-cube2" src="/dark_cube2.png" alt="" loading="lazy" />
-      <img class="d-romb2" src="/purple_romb2.png" alt="" loading="lazy" />
-      <img class="d-t-mark" src="/T.png" alt="" loading="lazy" />
-      <img class="d-sphere d-sphere-about" src="/sphere_lg.png" alt="" loading="lazy" />
+      <img class="d-cube2" src="/dark_cube2.webp" alt="" loading="lazy" />
+      <img class="d-romb2" src="/purple_romb2.webp" alt="" loading="lazy" />
+      <img class="d-t-mark" src="/T.webp" alt="" loading="lazy" />
+      <img class="d-sphere d-sphere-about" src="/sphere_lg.webp" alt="" loading="lazy" />
     </template>
 
     <!-- Skills variant -->
     <template v-else-if="variant === 'skills'">
-      <img class="d-sphere d-sphere-skills" src="/sphere_lg.png" alt="" loading="lazy" />
+      <img class="d-sphere d-sphere-skills" src="/sphere_lg.webp" alt="" loading="lazy" />
     </template>
 
     <!-- Projects variant -->
     <template v-else-if="variant === 'projects'">
-      <img class="d-cube1" src="/dark_cube1.png" alt="" loading="lazy" />
-      <img class="d-romb-dark" src="/dark_romb.png" alt="" loading="lazy" />
-      <img class="d-sphere-sm1" src="/sphere_md.png" alt="" loading="lazy" />
-      <img class="d-sphere-sm2" src="/sphere_sm.png" alt="" loading="lazy" />
+      <img class="d-cube1" src="/dark_cube1.webp" alt="" loading="lazy" />
+      <img class="d-romb-dark" src="/dark_romb.webp" alt="" loading="lazy" />
+      <img class="d-sphere-sm1" src="/sphere_md.webp" alt="" loading="lazy" />
+      <img class="d-sphere-sm2" src="/sphere_sm.webp" alt="" loading="lazy" />
     </template>
 
     <!-- Contact variant -->
     <template v-else-if="variant === 'contact'">
-      <img class="d-cube-white" src="/white_cube1.png" alt="" loading="lazy" />
-      <img class="d-sphere d-sphere-contact" src="/sphere_lg.png" alt="" loading="lazy" />
-      <img class="d-sphere d-sphere-contact-bottom" src="/sphere_lg.png" alt="" loading="lazy" />
+      <img class="d-cube-white" src="/white_cube1.webp" alt="" loading="lazy" />
+      <img class="d-sphere d-sphere-contact" src="/sphere_lg.webp" alt="" loading="lazy" />
+      <img class="d-sphere d-sphere-contact-bottom" src="/sphere_lg.webp" alt="" loading="lazy" />
     </template>
   </div>
 </template>

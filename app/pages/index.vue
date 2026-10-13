@@ -884,23 +884,6 @@
   transform: translateX(4px);
 }
 
-/* kept for reference — removed from template */
-.huge-email {
-  display: none;
-  font-family: 'Source Sans Pro', sans-serif;
-  font-weight: 900;
-  font-size: clamp(1.4rem, 3.5vw, 3.2rem);
-  letter-spacing: -0.04em;
-  line-height: 1;
-  color: #f4a949;
-  text-decoration: none;
-  word-break: break-all;
-  margin-top: 2rem;
-  transition: opacity 0.3s ease;
-}
-.huge-email:hover { opacity: 0.85; }
-.huge-email .at { color: rgba(244,169,73,0.6); }
-
 .footer {
   padding: 40px 0;
   border-top: 1px solid rgba(255,255,255,0.06);
