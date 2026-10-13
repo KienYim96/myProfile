@@ -2,6 +2,8 @@
   <a href="#main" class="skip-link">Skip to content</a>
   <NuxtRouteAnnouncer />
   <AnimatedBg />
+  <CustomCursor />
+  <SiteBrand />
   <SideRails />
   <MobileNav />
   <NuxtPage />

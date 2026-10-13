@@ -35,28 +35,46 @@
     <!-- Inner scroller: the heading/nav overlay stays put while cards scroll -->
     <div class="h-scroller">
       <div class="timeline horizontal-track" data-reveal-group>
-        <article v-for="role in roles" :key="role.org" class="role" tabindex="-1" data-reveal-item>
-          <img
-            v-if="role.logo"
-            class="role-logo"
-            :class="{ 'role-logo--color': role.logoKeepColor, 'role-logo--square': role.logoSquare }"
-            :src="role.logo"
-            :alt="role.org"
-            loading="lazy"
-          />
-          <p class="role-period">{{ role.period }}</p>
-          <h3 class="role-org">{{ role.org }}</h3>
-          <p class="role-title">{{ role.title }}</p>
-          <p class="role-body"><RichText :text="role.body" /></p>
-          <p class="role-stack">{{ role.stack.join(' · ') }}</p>
+        <article v-for="(role, i) in roles" :key="role.org" class="role" tabindex="-1" data-reveal-item>
+          <div class="role-main">
+            <img
+              v-if="role.logo"
+              class="role-logo"
+              :class="{ 'role-logo--color': role.logoKeepColor, 'role-logo--square': role.logoSquare }"
+              :src="role.logo"
+              :alt="role.org"
+              loading="lazy"
+            />
+            <p class="role-period">{{ role.period }}</p>
+            <h3 class="role-org">{{ role.org }}</h3>
+            <p class="role-title">{{ role.title }}</p>
+            <p class="role-body"><RichText :text="role.body" /></p>
+            <ul class="role-stack" aria-label="Stack">
+              <li v-for="tech in role.stack" :key="tech" class="chip chip--mono">{{ tech }}</li>
+            </ul>
+          </div>
+
+          <aside class="role-side">
+            <span class="role-ghost" aria-hidden="true">{{ pad(i + 1) }}</span>
+            <template v-if="clientsIn(role.body).length">
+              <p class="role-side-label">Clients &amp; products</p>
+              <ul class="role-clients">
+                <li v-for="c in clientsIn(role.body)" :key="c" class="chip">{{ c }}</li>
+              </ul>
+            </template>
+          </aside>
         </article>
       </div>
+    </div>
+
+    <div class="h-progress" aria-hidden="true">
+      <span :style="{ transform: `scaleX(${(index + 1) / roles.length})` }" />
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
-import { roles } from '~/data/profile'
+import { clientsIn, roles } from '~/data/profile'
 
 const { cardIndex: index, goToCard: goTo } = useFullpageState()
 const pad = (n: number) => String(n).padStart(2, '0')
@@ -145,12 +163,75 @@ const pad = (n: number) => String(n).padStart(2, '0')
   max-width: 780px;
   margin: 0 0 14px;
 }
+.role-main .role-body { margin-bottom: 22px; }
 .role-body strong { color: var(--c-text); font-weight: 600; }
 .role-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ── Side column: giant index + client chips ─────────────────── */
+.role-side {
+  position: relative;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.role-ghost {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-58%);
+  font-family: 'Source Sans Pro', sans-serif;
+  font-weight: 900;
+  font-size: clamp(10rem, 22vw, 22rem);
+  line-height: 1;
+  letter-spacing: -0.06em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(244, 169, 73, 0.22);
+  pointer-events: none;
+  user-select: none;
+}
+.role-side-label {
+  position: relative;
+  margin: 0 0 16px;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.78rem;
-  color: var(--c-muted);
-  letter-spacing: 0.05em;
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--c-accent);
+}
+.role-clients {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Section progress through the cards */
+.h-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.06);
+  z-index: 10;
+}
+.h-progress span {
+  display: block;
+  height: 100%;
+  background: var(--c-accent);
+  transform-origin: left;
+  transition: transform 1s cubic-bezier(0.88, 0, 0.265, 1);
 }
 
 /* ============ HORIZONTAL SCROLL — Experience section ============ */
@@ -233,10 +314,12 @@ const pad = (n: number) => String(n).padStart(2, '0')
   flex: 0 0 100vw;
   width: 100vw;
   height: 100%;
-  padding: clamp(140px, 22vh, 200px) clamp(48px, 8vw, 120px) clamp(60px, 8vh, 100px);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  /* horizontal padding aligns cards with the .container-fluid heading */
+  padding: clamp(150px, 24vh, 220px) max(calc((100vw - 1240px) / 2 + clamp(24px, 5vw, 64px)), clamp(24px, 5vw, 64px)) clamp(60px, 8vh, 100px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: clamp(40px, 6vw, 100px);
+  align-items: center;
   background: transparent;
   border: none;
   border-left: 1px solid rgba(255,255,255,0.06);
@@ -246,9 +329,7 @@ const pad = (n: number) => String(n).padStart(2, '0')
   transition: border-color 0.3s ease;
 }
 .timeline.horizontal-track .role:first-child { border-left: none; }
-.timeline.horizontal-track .role:hover {
-  border-color: rgba(244,169,73,0.3);
-}
+
 .timeline.horizontal-track .role-body {
   max-width: 680px;
 }
@@ -295,6 +376,11 @@ const pad = (n: number) => String(n).padStart(2, '0')
     border-bottom: 1px solid rgba(255,255,255,0.08);
   }
   .h-nav { display: none; }
+  .h-progress { display: none; }
+  .timeline.horizontal-track .role { display: block; }
+  .role-ghost { display: none; }
+  .role-side { margin-top: 22px; }
+  .role-side-label { margin-bottom: 12px; }
   .h-head { position: static; padding: 0 clamp(24px, 5vw, 64px); margin-bottom: 2rem; }
 }
 </style>

@@ -2,6 +2,7 @@
   <section id="contact" class="section">
     <ParticleGlobe />
     <DecorShapes variant="contact" />
+    <span class="ghost-num" aria-hidden="true" data-ghost>04</span>
     <div class="container-fluid">
       <div class="section-head">
         <p class="text-eyebrow" data-reveal>04 · Contact</p>
@@ -35,7 +36,7 @@
         of working days.
       </p>
 
-      <a :href="`mailto:${profile.email}`" class="contact-cta" data-reveal>
+      <a v-magnetic="0.25" :href="`mailto:${profile.email}`" class="contact-cta" data-reveal>
         Send a message
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </a>

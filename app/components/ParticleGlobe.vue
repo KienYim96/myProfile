@@ -1,6 +1,6 @@
 <template>
   <div class="globe-wrap" aria-hidden="true">
-    <canvas ref="canvas" class="globe-canvas" />
+    <canvas ref="canvas" class="globe-canvas" data-cursor="Drag" />
   </div>
 </template>
 

@@ -1,5 +1,5 @@
 <template>
-  <section class="hero">
+  <section id="home" class="hero">
     <DecorShapes variant="hero" />
     <div class="hero-row container-fluid">
       <!-- Left: text content -->
@@ -20,8 +20,8 @@
         <p class="hero-tag" data-hero-tag>{{ fill(profile.tagline) }}</p>
 
         <div class="hero-cta" data-hero-cta>
-          <a href="#projects" class="btn-primary">View work</a>
-          <a href="#contact" class="btn-ghost">Get in touch</a>
+          <a v-magnetic href="#projects" class="btn-primary">View work</a>
+          <a v-magnetic href="#contact" class="btn-ghost">Get in touch</a>
         </div>
       </div>
 
@@ -33,39 +33,53 @@
             <span class="win-dot win-yellow"></span>
             <span class="win-dot win-green"></span>
           </div>
-          <pre class="code-block"><code><span class="ct">const</span> <span class="cv">developer</span> <span class="co">=</span> {
-  <span class="ck">name</span><span class="co">:</span> <span class="cs">'{{ profile.name }}'</span><span class="cp">,</span>
-  <span class="ck">role</span><span class="co">:</span> <span class="cs">'{{ profile.role }}'</span><span class="cp">,</span>
-  <span class="ck">stack</span><span class="co">:</span> [
-    <span class="cs">'{{ profile.stack[0] }}'</span><span class="cp">,</span> <span class="cs">'{{ profile.stack[1] }}'</span><span class="cp">,</span>
-    <span class="cs">'{{ profile.stack[2] }}'</span><span class="cp">,</span> <span class="cs">'{{ profile.stack[3] }}'</span>
-  ]<span class="cp">,</span>
-  <span class="ck">experience</span><span class="co">:</span> <span class="cn">{{ years }}</span><span class="cp">,</span> <span class="cc">// years</span>
-  <span class="ck">projects</span><span class="co">:</span> <span class="cn">{{ profile.projectCount }}</span><span class="cp">,</span>
-  <span class="ck">locations</span><span class="co">:</span> [<template v-for="(loc, i) in profile.locations" :key="loc"><span v-if="i" class="cp">, </span><span class="cs">'{{ loc }}'</span></template>]<span class="cp">,</span>
-  <span class="ck">open</span><span class="co">:</span> <span class="cn">true</span>
-}<span class="cp">;</span>
-
-<span class="ct">async function</span> <span class="cv">build</span>(<span class="ck">idea</span>) {
-  <span class="ct">const</span> <span class="cv">result</span> <span class="co">=</span> <span class="ct">await</span> ship(idea)<span class="cp">;</span>
-  <span class="ct">return</span> result<span class="cp">;</span>
-}</code></pre>
-          <div class="code-cursor"></div>
+          <pre class="code-block"><code><span v-for="(line, i) in codeLines" :key="i" class="code-line" data-code-line><span v-for="(tok, j) in line" :key="j" :class="tok[0]">{{ tok[1] }}</span><span v-if="i === codeLines.length - 1" class="code-cursor" /></span></code></pre>
         </div>
       </div>
     </div>
 
-    <div class="scroll-hint" aria-hidden="true">
-      <span>Scroll</span>
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    <!-- Client marquee: two identical groups, the second hidden from AT, loop seamlessly -->
+    <div class="marquee" data-hero-marquee>
+      <p class="marquee-label">Clients &amp; products</p>
+      <div class="marquee-viewport">
+        <div class="marquee-track">
+          <ul v-for="copy in 2" :key="copy" class="marquee-group" :aria-hidden="copy === 2 ? 'true' : undefined">
+            <li v-for="c in clients" :key="c">{{ c }}</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
-import { fill, profile, yearsOfExperience } from '~/data/profile'
+import { clients, fill, profile, yearsOfExperience } from '~/data/profile'
 
-const years = yearsOfExperience()
+// Code window content as [tokenClass, text] lines — revealed line by line on load
+type Tok = [string, string]
+const str = (v: string): Tok => ['cs', `'${v}'`]
+const p = (t: string): Tok => ['cp', t]
+const list = (items: string[]): Tok[] => items.flatMap((v, i) => (i ? [p(', '), str(v)] : [str(v)]))
+
+const codeLines: Tok[][] = [
+  [['ct', 'const'], ['', ' '], ['cv', 'developer'], ['', ' '], ['co', '='], ['', ' {']],
+  [['', '  '], ['ck', 'name'], ['co', ': '], str(profile.name), p(',')],
+  [['', '  '], ['ck', 'role'], ['co', ': '], str(profile.role), p(',')],
+  [['', '  '], ['ck', 'stack'], ['co', ': '], ['', '[']],
+  [['', '    '], ...list(profile.stack.slice(0, 2)), p(',')],
+  [['', '    '], ...list(profile.stack.slice(2))],
+  [['', '  ]'], p(',')],
+  [['', '  '], ['ck', 'experience'], ['co', ': '], ['cn', String(yearsOfExperience())], p(', '), ['cc', '// years']],
+  [['', '  '], ['ck', 'projects'], ['co', ': '], ['cn', String(profile.projectCount)], p(',')],
+  [['', '  '], ['ck', 'locations'], ['co', ': '], ['', '['], ...list(profile.locations), ['', ']'], p(',')],
+  [['', '  '], ['ck', 'open'], ['co', ': '], ['cn', 'true']],
+  [['', '}'], p(';')],
+  [],
+  [['ct', 'async function'], ['', ' '], ['cv', 'build'], ['', '('], ['ck', 'idea'], ['', ') {']],
+  [['', '  '], ['ct', 'const'], ['', ' '], ['cv', 'result'], ['', ' '], ['co', '='], ['', ' '], ['ct', 'await'], ['', ' ship(idea)'], p(';')],
+  [['', '  '], ['ct', 'return'], ['', ' result'], p(';')],
+  [['', '}']]
+]
 </script>
 
 <style scoped>
@@ -163,17 +177,20 @@ const years = yearsOfExperience()
 .cc { color: #546e7a; font-style: italic; }  /* comment */
 
 /* Blinking cursor */
+.code-line {
+  display: block;
+  min-height: 1.75em;
+}
 .code-cursor {
-  position: absolute;
-  bottom: 26px;
-  left: 28px;
+  display: inline-block;
   width: 8px;
   height: 1.1em;
+  margin-left: 4px;
+  vertical-align: -0.2em;
   background: var(--c-accent);
   border-radius: 1px;
   opacity: 0.85;
   animation: blink 1.1s step-end infinite;
-  margin-left: calc(10ch);
 }
 @keyframes blink {
   0%, 100% { opacity: 0.85; }
@@ -256,25 +273,74 @@ const years = yearsOfExperience()
   transform: translateY(-2px);
 }
 
-.scroll-hint {
+.hero-name :deep(.word-wrap:last-child .word) {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--c-text);
+}
+.hero-name :deep(.word-wrap:last-child .letter:hover) {
+  color: var(--c-accent);
+  -webkit-text-stroke-color: var(--c-accent);
+}
+
+/* ── Client marquee ─────────────────────────────────────────── */
+.marquee {
   position: absolute;
-  bottom: 36px;
-  left: 50%;
-  transform: translateX(-50%);
+  left: 0;
+  right: 0;
+  bottom: clamp(20px, 4vh, 40px);
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 28px;
+  padding: 0 0 0 max(calc((100vw - 1240px) / 2 + clamp(24px, 5vw, 64px)), clamp(24px, 5vw, 64px)); /* align with .container-fluid content */
+  z-index: 2;
+}
+.marquee-label {
+  flex: none;
+  margin: 0;
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.7rem;
-  letter-spacing: 0.25em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--c-muted);
-  animation: scrollHint 2.4s ease-in-out infinite;
+  color: var(--c-accent);
 }
-@keyframes scrollHint {
-  0%, 100% { transform: translate(-50%, 0); opacity: 0.5; }
-  50%       { transform: translate(-50%, 8px); opacity: 1; }
+.marquee-viewport {
+  flex: 1;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 48s linear infinite;
+}
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee-group {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.marquee-group li {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: rgba(240, 248, 255, 0.45);
+  transition: color 0.3s ease;
+}
+.marquee-group li:hover { color: var(--c-text); }
+.marquee-group li::after {
+  content: '✦';
+  margin: 0 26px;
+  font-size: 0.6rem;
+  color: var(--c-accent);
+  opacity: 0.7;
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
 }
 
 /* Vertical snap section */
@@ -299,6 +365,16 @@ const years = yearsOfExperience()
     display: block;
     padding: clamp(80px, 12vh, 140px) 0;
   }
+
+  .marquee {
+    position: static;
+    margin-top: 3rem;
+    padding: 0 clamp(24px, 5vw, 64px);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .marquee-viewport { width: 100%; }
 
   /* Hero: hide code window on very small screens to save space */
   .hero-graphic { display: none; }

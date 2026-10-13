@@ -8,6 +8,9 @@ import { onBeforeUnmount, onMounted } from 'vue'
  *   data-reveal            single element reveal
  *   data-reveal-group/-item staggered children
  *   data-counter/-suffix   count-up number
+ *   data-code-line         hero code window, typed in line by line
+ *   data-hero-marquee      hero client marquee
+ *   data-ghost             giant outlined section number
  * Skipped entirely under prefers-reduced-motion (content is already visible).
  */
 export function useRevealAnimations() {
@@ -62,7 +65,21 @@ export function useRevealAnimations() {
       if (el) reveal(el, { y }, { duration, ease: 'expo.out', delay })
     }
 
+    // Code window types in line by line, then the client marquee fades up
+    const codeLines = document.querySelectorAll('[data-code-line]')
+    if (codeLines.length) {
+      gsap.fromTo(codeLines, { clipPath: 'inset(0 100% 0 0)' }, {
+        clipPath: 'inset(0 0% 0 0)', duration: 0.32, stagger: 0.07, ease: 'power2.out', delay: 0.7, clearProps: 'clipPath'
+      })
+    }
+    const marquee = document.querySelector('[data-hero-marquee]')
+    if (marquee) reveal(marquee, { y: 20 }, { duration: 1, ease: 'expo.out', delay: 1.3 })
+
     // ── Scroll-triggered reveals ──────────────────────────────────────
+    // Giant outlined section numbers drift up into place
+    document.querySelectorAll('[data-ghost]').forEach((el) => {
+      reveal(el, { yPercent: 25 }, { duration: 1.6, ease: 'expo.out', scrollTrigger: onScroll(el.parentElement!, 'top 70%') })
+    })
     document.querySelectorAll('[data-section-heading]').forEach((heading) => {
       const words = heading.querySelectorAll('.word')
       if (words.length) reveal(words, { yPercent: 110 }, { duration: 1.0, stagger: 0.07, ease: 'expo.out', scrollTrigger: onScroll(heading, 'top 85%') })

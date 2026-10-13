@@ -34,7 +34,7 @@ export function fill(text: string): string {
 }
 
 export const about =
-  'Full-Stack Developer specialising in **Vue + Laravel**, with {years} years of hands-on delivery across healthcare, fintech, telco, and brand-marketing. Contributed to {projects}+ projects for clients including Tan Tock Seng Hospital, Vantage Markets, U-Mobile, and AIA Singapore — working end-to-end from requirements to production.'
+  'Full-Stack Developer specialising in **Vue + Laravel**, with {years} years of hands-on delivery across **healthcare, fintech, telco, and brand-marketing**. Contributed to {projects}+ projects for clients including Tan Tock Seng Hospital, Vantage Markets, U-Mobile, and AIA Singapore — working end-to-end from requirements to production.'
 
 export const stats = (): Stat[] => [
   { value: yearsOfExperience(), suffix: '+', label: 'Years exp.' },
@@ -171,3 +171,11 @@ export const roles: Role[] = [
     stack: ['COBOL', 'Android', 'ERP']
   }
 ]
+
+/** Client / product names highlighted with **…** in a role body */
+export function clientsIn(text: string): string[] {
+  return [...text.matchAll(/\*\*(.+?)\*\*/g)].flatMap((m) => m[1]!.split(/,\s*/))
+}
+
+/** Every client across all roles, in order — for the hero marquee */
+export const clients = roles.flatMap((r) => clientsIn(r.body))

@@ -1,6 +1,7 @@
 <template>
   <section id="about" class="section">
     <DecorShapes variant="about" />
+    <span class="ghost-num" aria-hidden="true" data-ghost>01</span>
     <div class="container-fluid">
       <div class="section-head">
         <p class="text-eyebrow" data-reveal>01 · About</p>
@@ -62,6 +63,10 @@ import { about, fill, meta, stats } from '~/data/profile'
   color: rgba(240,248,255,0.7);
 }
 @media (min-width: 992px) { .about-copy p { font-size: 1.25rem; } }
+.about-copy :deep(strong) {
+  background: linear-gradient(transparent 64%, rgba(244,169,73,0.28) 64%);
+  padding: 0 2px;
+}
 .about-copy strong {
   color: var(--c-text);
   font-weight: 600;
@@ -73,11 +78,25 @@ import { about, fill, meta, stats } from '~/data/profile'
   gap: 1.5rem;
 }
 .stat {
+  position: relative;
   border-top: 1px solid rgba(255,255,255,0.08);
   padding-top: 18px;
   transition: border-top-color 0.3s ease;
 }
-.stat:hover { border-top-color: var(--c-accent); }
+.stat::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--c-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.8s cubic-bezier(0.88, 0, 0.265, 1);
+}
+.stat:hover::before { transform: scaleX(1); }
+.stat-num { font-variant-numeric: tabular-nums; }
 .stat-num {
   display: block;
   font-family: 'Source Sans Pro', sans-serif;

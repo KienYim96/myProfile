@@ -1,6 +1,7 @@
 <template>
   <section id="skills" class="section">
     <DecorShapes variant="skills" />
+    <span class="ghost-num" aria-hidden="true" data-ghost>02</span>
     <div class="container-fluid">
       <div class="section-head">
         <p class="text-eyebrow" data-reveal>02 · Skills</p>
@@ -11,7 +12,10 @@
 
       <div class="skill-grid" data-reveal-group>
         <div v-for="group in skillGroups" :key="group.label" class="skill-cat" data-reveal-item>
-          <p class="cat-label">{{ group.label }}</p>
+          <p class="cat-label">
+            <span>{{ group.label }}</span>
+            <span class="cat-count">{{ String(group.items.length).padStart(2, '0') }}</span>
+          </p>
           <ul>
             <li v-for="skill in group.items" :key="skill.name">
               <Icon v-if="skill.icon" :name="skill.icon" class="tech-ic" aria-hidden="true" />{{ skill.name }}
@@ -45,18 +49,21 @@ import { skillGroups } from '~/data/profile'
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1px;
-  background: rgba(255,255,255,0.06);
+  /* Cursor spotlight lights up the 1px grid lines (viewport-fixed gradient follows --mx/--my) */
+  background:
+    radial-gradient(280px circle at var(--mx, -999px) var(--my, -999px), rgba(244,169,73,0.55), transparent 70%) fixed,
+    rgba(255,255,255,0.06);
   border: 1px solid rgba(255,255,255,0.06);
 }
 @media (max-width: 980px) {
   .skill-grid { grid-template-columns: repeat(2, 1fr); }
 }
 .skill-cat {
-  background: var(--c-bg);
   padding: 18px 22px;
-  transition: background 0.3s ease;
+  background:
+    radial-gradient(360px circle at var(--mx, -999px) var(--my, -999px), rgba(244,169,73,0.07), transparent 70%) fixed,
+    var(--c-bg);
 }
-.skill-cat:hover { background: #141414; }
 .cat-label {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.7rem;
@@ -88,7 +95,13 @@ import { skillGroups } from '~/data/profile'
   opacity: 0.75;
   transition: opacity 0.2s ease;
 }
-.skill-cat li:hover .tech-ic { opacity: 1; }
+.skill-cat li:hover .tech-ic { opacity: 1; color: var(--c-accent); }
+.cat-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.cat-count { color: var(--c-muted); letter-spacing: 0.1em; }
 
 @media (max-width: 800px) {
   .skill-grid { grid-template-columns: 1fr; }
