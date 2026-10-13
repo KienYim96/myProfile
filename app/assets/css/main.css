@@ -85,31 +85,21 @@ body::before {
   background-size: 200px 200px;
   pointer-events: none;
   z-index: 9999;
-  mix-blend-mode: overlay;
-  opacity: 0.4;
+  /* No mix-blend-mode: blending a full-screen layer is re-composited every frame */
+  opacity: 0.22;
 }
 
-html::before {
-  content: '';
+.scroll-progress {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: 2px;
   background: #f4a949;
-  transform: scaleX(var(--scroll-pct, 0));
+  transform: scaleX(0);
   transform-origin: left center;
   z-index: 10000;
   pointer-events: none;
-}
-
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background: radial-gradient(600px circle at var(--mx, -9999px) var(--my, -9999px), rgba(244,169,73,0.04) 0%, transparent 60%);
-  pointer-events: none;
-  z-index: 1;
 }
 
 /* ============================================================

@@ -10,7 +10,7 @@
         </h2>
       </div>
 
-      <div class="skill-grid" data-reveal-group>
+      <div class="skill-grid" data-reveal-group @mousemove="spot" @mouseleave="unspot">
         <div v-for="group in skillGroups" :key="group.label" class="skill-cat" data-reveal-item>
           <p class="cat-label">
             <span>{{ group.label }}</span>
@@ -29,6 +29,18 @@
 
 <script setup lang="ts">
 import { skillGroups } from '~/data/profile'
+
+// Spotlight position, scoped to the grid so only its subtree restyles on move
+const spot = (e: MouseEvent) => {
+  const el = e.currentTarget as HTMLElement
+  el.style.setProperty('--mx', `${e.clientX}px`)
+  el.style.setProperty('--my', `${e.clientY}px`)
+}
+const unspot = (e: MouseEvent) => {
+  const el = e.currentTarget as HTMLElement
+  el.style.removeProperty('--mx')
+  el.style.removeProperty('--my')
+}
 </script>
 
 <style scoped>
@@ -49,7 +61,7 @@ import { skillGroups } from '~/data/profile'
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1px;
-  /* Cursor spotlight lights up the 1px grid lines (viewport-fixed gradient follows --mx/--my) */
+  /* Cursor spotlight lights up the 1px grid lines (viewport-fixed gradient follows --mx/--my, set on the grid itself) */
   background:
     radial-gradient(280px circle at var(--mx, -999px) var(--my, -999px), rgba(244,169,73,0.55), transparent 70%) fixed,
     rgba(255,255,255,0.06);

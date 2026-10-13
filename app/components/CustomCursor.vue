@@ -1,5 +1,6 @@
 <template>
   <div v-if="enabled" class="cursor" :class="{ hidden: !visible }" aria-hidden="true">
+    <div ref="glow" class="cursor-glow" />
     <div ref="dot" class="cursor-dot" />
     <div ref="ring" class="cursor-ring" :class="{ hover: mode === 'hover', label: !!label, down }">
       <span v-if="label" class="cursor-label">{{ label }}</span>
@@ -10,8 +11,8 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 
-// Dot follows the pointer exactly; ring trails it and grows over interactive
-// elements. Elements with data-cursor="text" show that text inside the ring.
+// Dot follows the pointer exactly; ring (and a soft ambient glow) trail it; the
+// ring grows over interactive elements. Elements with data-cursor="text" show that text inside the ring.
 const enabled = ref(false)
 const visible = ref(false)
 const down = ref(false)
@@ -19,6 +20,7 @@ const mode = ref<'default' | 'hover'>('default')
 const label = ref('')
 const dot = ref<HTMLElement | null>(null)
 const ring = ref<HTMLElement | null>(null)
+const glow = ref<HTMLElement | null>(null)
 
 let raf = 0
 const pos = { x: -100, y: -100 }
@@ -42,6 +44,8 @@ function tick() {
   ringPos.y += (pos.y - ringPos.y) * 0.18
   if (dot.value) dot.value.style.transform = `translate3d(${pos.x}px, ${pos.y}px, 0)`
   if (ring.value) ring.value.style.transform = `translate3d(${ringPos.x}px, ${ringPos.y}px, 0)`
+  // Ambient glow is its own element moved by transform — compositor-only, no repaint
+  if (glow.value) glow.value.style.transform = `translate3d(${ringPos.x}px, ${ringPos.y}px, 0)`
   raf = requestAnimationFrame(tick)
 }
 
@@ -69,6 +73,19 @@ onBeforeUnmount(() => {
 <style scoped>
 .cursor { pointer-events: none; transition: opacity 0.3s ease; }
 .cursor.hidden { opacity: 0; }
+.cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 1200px;
+  height: 1200px;
+  margin: -600px 0 0 -600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(244, 169, 73, 0.045) 0%, transparent 50%);
+  pointer-events: none;
+  will-change: transform;
+}
 .cursor-dot,
 .cursor-ring {
   position: fixed;

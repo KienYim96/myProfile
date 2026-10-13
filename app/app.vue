@@ -1,5 +1,6 @@
 <template>
   <a href="#main" class="skip-link">Skip to content</a>
+  <div ref="progress" class="scroll-progress" aria-hidden="true" />
   <NuxtRouteAnnouncer />
   <AnimatedBg />
   <CustomCursor />
@@ -10,27 +11,28 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, onBeforeUnmount } from 'vue'
+import { onMounted, onBeforeUnmount, ref } from 'vue'
 
 useRevealAnimations()
 useFullpage()
 
-// Scroll progress bar + cursor-follow glow (CSS custom properties)
-const onScroll = () => {
+// Top scroll-progress bar. Written straight to the element's transform:
+// a CSS variable on <html> would invalidate every element's style each frame.
+const progress = ref<HTMLElement | null>(null)
+let raf = 0
+const update = () => {
+  raf = 0
   const total = document.documentElement.scrollHeight - window.innerHeight
-  document.documentElement.style.setProperty('--scroll-pct', String(total > 0 ? window.scrollY / total : 0))
+  if (progress.value) progress.value.style.transform = `scaleX(${total > 0 ? window.scrollY / total : 0})`
 }
-const onMouse = (e: MouseEvent) => {
-  document.documentElement.style.setProperty('--mx', `${e.clientX}px`)
-  document.documentElement.style.setProperty('--my', `${e.clientY}px`)
-}
+const onScroll = () => { if (!raf) raf = requestAnimationFrame(update) }
 
 onMounted(() => {
   window.addEventListener('scroll', onScroll, { passive: true })
-  window.addEventListener('mousemove', onMouse, { passive: true })
+  update()
 })
 onBeforeUnmount(() => {
+  cancelAnimationFrame(raf)
   window.removeEventListener('scroll', onScroll)
-  window.removeEventListener('mousemove', onMouse)
 })
 </script>
