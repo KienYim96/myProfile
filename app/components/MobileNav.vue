@@ -69,9 +69,7 @@ function close()  { isOpen.value = false }
 function navTo(id: string) {
   close()
   setTimeout(() => {
-    const el = document.getElementById(id)
-    if (!el) return
-    el.scrollIntoView({ behavior: 'smooth' })
+    goToSection(id)
   }, 300)
 }
 

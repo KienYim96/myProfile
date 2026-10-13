@@ -47,9 +47,7 @@ const active = ref('about')
 let scrollFn: (() => void) | null = null
 
 function goTo(id: string) {
-  const el = document.getElementById(id)
-  if (!el) return
-  el.scrollIntoView({ behavior: 'smooth' })
+  goToSection(id)
 }
 
 // Position-based scrollspy: the last section whose top has crossed

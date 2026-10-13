@@ -11,7 +11,7 @@
 import { onMounted, onBeforeUnmount } from 'vue'
 
 useRevealAnimations()
-useSectionSnap()
+useFullpage()
 
 // Scroll progress bar + cursor-follow glow (CSS custom properties)
 const onScroll = () => {

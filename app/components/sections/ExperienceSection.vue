@@ -33,7 +33,7 @@
     </div>
 
     <!-- Inner scroller: the heading/nav overlay stays put while cards scroll -->
-    <div ref="scroller" class="h-scroller">
+    <div class="h-scroller">
       <div class="timeline horizontal-track" data-reveal-group>
         <article v-for="role in roles" :key="role.org" class="role" tabindex="-1" data-reveal-item>
           <img
@@ -56,11 +56,9 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
 import { roles } from '~/data/profile'
 
-const scroller = ref<HTMLElement | null>(null)
-const { index, goTo } = useHorizontalExperience(scroller, roles.length)
+const { cardIndex: index, goToCard: goTo } = useFullpageState()
 const pad = (n: number) => String(n).padStart(2, '0')
 </script>
 
@@ -73,12 +71,11 @@ const pad = (n: number) => String(n).padStart(2, '0')
   position: relative;
 }
 
-/* Native horizontal scroll-snap; vertical wheel → cards is handled in JS */
+/* Horizontal track; useFullpage animates scrollLeft and snaps native swipes */
 .h-scroller {
   height: 100%;
   overflow-x: auto;
   overflow-y: hidden;
-  scroll-snap-type: x mandatory;
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
