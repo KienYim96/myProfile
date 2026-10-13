@@ -33,6 +33,21 @@ export default defineNuxtConfig({
     prerender: {
       crawlLinks: true,
       routes: ['/']
+    },
+    compressPublicAssets: { gzip: true, brotli: true }
+  },
+
+  vite: {
+    build: {
+      rollupOptions: {
+        output: {
+          manualChunks: {
+            'three': ['three'],
+            'gsap':  ['gsap'],
+            'lenis': ['lenis']
+          }
+        }
+      }
     }
   }
 })

@@ -173,10 +173,10 @@
             <p class="cat-label">Design &amp; UX</p>
             <ul>
               <li><img class="tech-ic" src="https://api.iconify.design/simple-icons/figma.svg?color=%23c8c8d2" alt="" loading="lazy" width="16" height="16">Figma</li>
-              <li>Adobe XD</li>
-              <li>Responsive Design</li>
-              <li>UX / UI</li>
-              <li>Photoshop</li>
+              <li><img class="tech-ic" src="https://api.iconify.design/simple-icons/adobexd.svg?color=%23c8c8d2" alt="" loading="lazy" width="16" height="16">Adobe XD</li>
+              <li><img class="tech-ic" src="https://api.iconify.design/simple-icons/css3.svg?color=%23c8c8d2" alt="" loading="lazy" width="16" height="16">Responsive Design</li>
+              <li><img class="tech-ic" src="https://api.iconify.design/simple-icons/framer.svg?color=%23c8c8d2" alt="" loading="lazy" width="16" height="16">UX / UI</li>
+              <li><img class="tech-ic" src="https://api.iconify.design/simple-icons/adobephotoshop.svg?color=%23c8c8d2" alt="" loading="lazy" width="16" height="16">Photoshop</li>
             </ul>
           </div>
           <div class="skill-cat" data-reveal-item>
@@ -189,13 +189,14 @@
             </ul>
           </div>
           <div class="skill-cat" data-reveal-item>
-            <p class="cat-label">Cloud &amp; Other</p>
+            <p class="cat-label">AI &amp; Automation</p>
             <ul>
-              <li><img class="tech-ic" src="https://api.iconify.design/simple-icons/n8n.svg?color=%23c8c8d2" alt="" loading="lazy" width="16" height="16">n8n AI Workflows</li>
-              <li>Microsoft Azure</li>
-              <li>PWA</li>
-              <li><img class="tech-ic" src="https://api.iconify.design/simple-icons/python.svg?color=%23c8c8d2" alt="" loading="lazy" width="16" height="16">Python</li>
-              <li>COBOL (legacy)</li>
+              <li><img class="tech-ic" src="https://api.iconify.design/simple-icons/anthropic.svg?color=%23c8c8d2" alt="" loading="lazy" width="16" height="16">Claude / Claude Code</li>
+              <li><img class="tech-ic" src="https://api.iconify.design/simple-icons/googlegemini.svg?color=%23c8c8d2" alt="" loading="lazy" width="16" height="16">Gemini</li>
+              <li>Prompt Engineering</li>
+              <li>Context Engineering</li>
+              <li>AI Agent Harness</li>
+              <li><img class="tech-ic" src="https://api.iconify.design/simple-icons/n8n.svg?color=%23c8c8d2" alt="" loading="lazy" width="16" height="16">n8n Workflows</li>
             </ul>
           </div>
         </div>
@@ -216,6 +217,7 @@
 
       <div class="timeline horizontal-track" data-reveal-group>
           <article class="role" data-reveal-item>
+            <img class="role-logo" src="/logos/beyondsoft.png" alt="Beyondsoft" loading="lazy" />
             <p class="role-period">Jan 2024 — Apr 2025</p>
             <h3 class="role-org">Beyondsoft</h3>
             <p class="role-title">Senior Software Engineer · Healthcare &amp; Public Sector</p>
@@ -231,6 +233,7 @@
           </article>
 
           <article class="role" data-reveal-item>
+            <img class="role-logo" src="/logos/hytech.svg" alt="Hytech" loading="lazy" />
             <p class="role-period">May 2023 — Dec 2023</p>
             <h3 class="role-org">Hytech</h3>
             <p class="role-title">Software Engineer · Fintech</p>
@@ -244,6 +247,7 @@
           </article>
 
           <article class="role" data-reveal-item>
+            <img class="role-logo" src="/logos/cspeed.png" alt="C-Speed" loading="lazy" />
             <p class="role-period">May 2022 — May 2023</p>
             <h3 class="role-org">C-Speed</h3>
             <p class="role-title">Full-Stack Developer &amp; Project Manager</p>
@@ -257,6 +261,7 @@
           </article>
 
           <article class="role" data-reveal-item>
+            <img class="role-logo" src="/logos/growthops.png" alt="GrowthOps" loading="lazy" />
             <p class="role-period">Sep 2021 — May 2022</p>
             <h3 class="role-org">GrowthOps</h3>
             <p class="role-title">Frontend Web Developer · Brand &amp; Marketing</p>
@@ -282,6 +287,7 @@
           </article>
 
           <article class="role" data-reveal-item>
+            <img class="role-logo" src="/logos/prestige.png" alt="Prestige Atlantic Asia" loading="lazy" />
             <p class="role-period">Jul 2018 — Sep 2018</p>
             <h3 class="role-org">Prestige Atlantic Asia</h3>
             <p class="role-title">R&amp;D Intern</p>
@@ -307,9 +313,9 @@
         </div>
 
         <div class="contact-grid" data-reveal-group>
-          <a class="contact-card" href="mailto:chikkien.yim@tetrasparks.io" data-reveal-item>
+          <a class="contact-card" href="mailto:kienyim@gmail.com" data-reveal-item>
             <p class="cc-label">Email</p>
-            <p class="cc-value">chikkien.yim@tetrasparks.io</p>
+            <p class="cc-value">kienyim@gmail.com</p>
           </a>
           <div class="contact-card" data-reveal-item>
             <p class="cc-label">Location</p>
@@ -331,8 +337,9 @@
           of working days.
         </p>
 
-        <a href="mailto:chikkien.yim@tetrasparks.io" class="huge-email" data-reveal>
-          chikkien.yim<span class="at">@</span>tetrasparks.io
+        <a href="mailto:kienyim@gmail.com" class="contact-cta" data-reveal>
+          Send a message
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
       </div>
     </section>
@@ -558,12 +565,47 @@
 /* Vertical snap sections */
 .hero,
 #about,
-#skills,
+#skills {
+  height: 100vh;
+  overflow: hidden;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+#skills .container-fluid { width: 100%; }
+#skills .section-head { margin-bottom: 1.5rem; }
+#skills .section-head .text-display { font-size: clamp(2rem, 5vw, 3.5rem); }
+
 #contact {
   height: 100vh;
   overflow: hidden;
   scroll-snap-align: start;
   scroll-snap-stop: always;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+/* Push contact content to right half — globe lives on the left */
+#contact .container-fluid {
+  position: relative;
+  z-index: 2;
+  margin-left: 48%;
+  width: 52%;
+  max-width: 640px;
+  padding-left: clamp(16px, 3vw, 40px);
+  padding-right: clamp(24px, 5vw, 64px);
+}
+#contact .section-head { margin-bottom: 1.5rem; }
+
+@media (max-width: 768px) {
+  #contact .container-fluid {
+    margin-left: 0;
+    width: 100%;
+    max-width: 100%;
+  }
 }
 
 /* Projects: native horizontal scroll-snap, no CSS vertical snap (JS handles it) */
@@ -667,22 +709,22 @@
 }
 .skill-cat {
   background: #141416;
-  padding: 30px 28px;
+  padding: 18px 22px;
   transition: background 0.3s ease;
 }
 .skill-cat:hover { background: #141414; }
 .cat-label {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.65rem;
+  font-size: 0.6rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: #f4a949;
-  margin-bottom: 18px;
+  margin-bottom: 10px;
 }
 .skill-cat ul { list-style: none; margin: 0; padding: 0; }
 .skill-cat li {
-  padding: 8px 0;
-  font-size: 0.95rem;
+  padding: 5px 0;
+  font-size: 0.85rem;
   color: #c8c8d2;
   border-bottom: 1px solid rgba(255,255,255,0.04);
   transition: color 0.2s ease, padding-left 0.2s ease;
@@ -713,6 +755,30 @@
 .role:hover {
   padding-left: 24px;
   border-top-color: #f4a949;
+}
+.role-logo {
+  display: block;
+  height: 36px;
+  width: auto;
+  max-width: 180px;
+  object-fit: contain;
+  object-position: left;
+  margin-bottom: 16px;
+  opacity: 0.9;
+  filter: brightness(0) invert(1);
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+}
+/* Prestige — show in original colors, no filter */
+.role-logo[alt="Prestige Atlantic Asia"] {
+  filter: none;
+  opacity: 1;
+}
+/* Square logos need centered fit */
+.role-logo[alt="C-Speed"] {
+  height: 32px;
+  width: 32px;
+  object-position: center;
 }
 .role-period {
   font-family: 'JetBrains Mono', monospace;
@@ -754,8 +820,8 @@
 .contact-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-  margin-bottom: 4rem;
+  gap: 10px;
+  margin-bottom: 1.5rem;
 }
 .contact-card {
   display: block;
@@ -787,18 +853,44 @@
 
 .contact-note {
   max-width: 640px;
-  font-size: 1rem;
-  line-height: 1.7;
+  font-size: 0.95rem;
+  line-height: 1.65;
   color: rgba(220,220,232,0.78);
-  margin-bottom: 5rem;
+  margin-bottom: 2rem;
 }
 
+.contact-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 0.5rem;
+  padding: 14px 28px;
+  background: #f4a949;
+  color: #141416;
+  font-weight: 700;
+  font-size: 0.95rem;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+.contact-cta:hover {
+  background: #fbbf6b;
+  transform: translateY(-2px);
+}
+.contact-cta svg {
+  transition: transform 0.25s ease;
+}
+.contact-cta:hover svg {
+  transform: translateX(4px);
+}
+
+/* kept for reference — removed from template */
 .huge-email {
-  display: block;
+  display: none;
   font-family: 'Source Sans Pro', sans-serif;
   font-weight: 900;
-  font-size: clamp(2rem, 9vw, 8rem);
-  letter-spacing: -0.055em;
+  font-size: clamp(1.4rem, 3.5vw, 3.2rem);
+  letter-spacing: -0.04em;
   line-height: 1;
   color: #f4a949;
   text-decoration: none;
@@ -898,12 +990,18 @@
   .footer-inner { flex-direction: column; gap: 10px; }
   .role:hover { padding-left: 0; }
 
-  /* Mobile fallback: revert horizontal section to vertical */
+  /* Horizontal section → vertical stack on mobile */
   .section-horizontal {
     height: auto !important;
     overflow: visible !important;
     scroll-snap-align: none;
     padding: clamp(80px, 14vh, 180px) 0;
+  }
+  #projects {
+    height: auto !important;
+    overflow: visible !important;
+    scroll-snap-type: none;
+    scroll-snap-align: none;
   }
   .timeline.horizontal-track {
     flex-direction: column;
@@ -913,16 +1011,55 @@
   }
   .timeline.horizontal-track .role {
     flex: 1 1 auto;
+    width: 100%;
+    height: auto;
     background: transparent;
     border: none;
     border-top: 1px solid rgba(255,255,255,0.08);
     border-radius: 0;
     padding: 30px 0;
+    scroll-snap-align: none;
   }
   .timeline.horizontal-track .role:last-child {
     margin-right: 0;
     border-bottom: 1px solid rgba(255,255,255,0.08);
   }
   .h-hint { display: none; }
+  .h-head { position: static; padding: 0 clamp(24px, 5vw, 64px); margin-bottom: 2rem; }
+}
+
+@media (max-width: 767px) {
+  /* Disable section snap on mobile — janky with dynamic browser chrome */
+  .hero,
+  #about,
+  #skills,
+  #contact {
+    height: auto;
+    min-height: 100svh;
+    overflow: visible;
+    scroll-snap-align: none;
+    scroll-snap-stop: unset;
+    display: block;
+    padding: clamp(80px, 12vh, 140px) 0;
+  }
+
+  /* Contact: full-width, globe as subtle background */
+  #contact {
+    padding-bottom: clamp(60px, 10vh, 100px);
+  }
+  #contact .container-fluid {
+    margin-left: 0;
+    width: 100%;
+    max-width: 100%;
+    padding-left: clamp(24px, 5vw, 48px);
+    padding-right: clamp(24px, 5vw, 48px);
+  }
+  #contact .section-head { margin-bottom: 1.5rem; }
+
+  /* Hero: hide code window on very small screens to save space */
+  .hero-graphic { display: none; }
+  .hero { min-height: 100svh; padding: 12vh 0 6vh; }
+  .hero-row { flex-direction: column; gap: 0; }
+  .hero-cont { width: 100%; max-width: 100%; }
 }
 </style>

@@ -12,6 +12,7 @@ import { onMounted, onBeforeUnmount } from 'vue'
 let rafId = 0
 let mouseFn: ((e: MouseEvent) => void) | null = null
 let wheelRedirectFn: ((e: WheelEvent) => void) | null = null
+let verticalWheelFn: ((e: WheelEvent) => void) | null = null
 let scrollTriggerRef: any = null
 
 onMounted(async () => {
@@ -99,6 +100,45 @@ onMounted(async () => {
     ScrollTrigger.refresh()
   })
 
+  // ── Vertical debounce — one section per scroll gesture ─────────────
+  // Intercepts wheel before CSS snap can skip multiple sections.
+  let isVerticalScrolling = false
+
+  const snapSections = () => [
+    document.querySelector<HTMLElement>('.hero'),
+    document.getElementById('about'),
+    document.getElementById('skills'),
+    document.getElementById('projects'),
+    document.getElementById('contact')
+  ].filter(Boolean) as HTMLElement[]
+
+  verticalWheelFn = (e: WheelEvent) => {
+    if (window.innerWidth <= 767) return  // native scroll on mobile
+    const projectsEl = document.getElementById('projects')
+    const inProjects = projectsEl && Math.abs(projectsEl.getBoundingClientRect().top) < 5
+    if (inProjects) return  // let wheelRedirectFn handle horizontal
+
+    e.preventDefault()
+    if (isVerticalScrolling) return
+    if (Math.abs(e.deltaY) < 5) return
+
+    const sections = snapSections()
+    let curIdx = 0
+    for (let i = 0; i < sections.length; i++) {
+      if (sections[i].getBoundingClientRect().top <= window.innerHeight * 0.4) curIdx = i
+    }
+
+    const dir = e.deltaY > 0 ? 1 : -1
+    const nextIdx = Math.max(0, Math.min(sections.length - 1, curIdx + dir))
+    if (nextIdx === curIdx) return
+
+    isVerticalScrolling = true
+    sections[nextIdx].scrollIntoView({ behavior: 'smooth', block: 'start' })
+    setTimeout(() => { isVerticalScrolling = false }, 900)
+  }
+
+  window.addEventListener('wheel', verticalWheelFn, { passive: false })
+
   // ── Projects horizontal wheel redirect ─────────────────────────────
   // When #projects is snapped to the top, vertical wheel is redirected
   // to card-by-card horizontal scrolling within the section.
@@ -107,6 +147,7 @@ onMounted(async () => {
   const projectsEl = document.getElementById('projects')
 
   wheelRedirectFn = (e: WheelEvent) => {
+    if (window.innerWidth <= 767) return  // native scroll on mobile
     if (!projectsEl) return
     const rect = projectsEl.getBoundingClientRect()
     if (Math.abs(rect.top) > 5) return  // not snapped to this section
@@ -146,6 +187,7 @@ onBeforeUnmount(() => {
   if (rafId) cancelAnimationFrame(rafId)
   scrollTriggerRef?.getAll().forEach((t: any) => t.kill())
   if (mouseFn) window.removeEventListener('mousemove', mouseFn)
+  if (verticalWheelFn) window.removeEventListener('wheel', verticalWheelFn)
   if (wheelRedirectFn) window.removeEventListener('wheel', wheelRedirectFn)
 })
 </script>

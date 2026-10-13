@@ -179,6 +179,14 @@ body::after {
   border-top: 1px solid rgba(255,255,255,0.06);
 }
 
+/* Disable snap on mobile — dynamic browser chrome breaks 100vh sections */
+@media (max-width: 767px) {
+  html {
+    scroll-snap-type: none;
+    scroll-behavior: smooth;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
