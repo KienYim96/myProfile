@@ -1,14 +1,12 @@
 <template>
-  <section id="contact" class="section">
+  <section id="contact" class="section" aria-label="Contact">
     <ParticleGlobe />
     <DecorShapes variant="contact" />
-    <span class="ghost-num" aria-hidden="true" data-ghost>04</span>
+    <span class="ghost-num" aria-hidden="true" data-ghost>05</span>
     <div class="container-fluid">
       <div class="section-head">
-        <p class="text-eyebrow" data-reveal>04 · Contact</p>
-        <h2 class="text-display" data-section-heading data-split="words">
-          Let's work together
-        </h2>
+        <p class="text-eyebrow" data-reveal>05 · Contact</p>
+        <SplitText class="text-display" data-section-heading text="Let's work together" />
       </div>
 
       <div class="contact-grid" data-reveal-group>
@@ -67,13 +65,13 @@ const stripProtocol = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '')
   z-index: 2;
   margin-left: 48%;
   width: 52%;
-  max-width: 640px;
+  max-width: 40rem;
   padding-left: clamp(16px, 3vw, 40px);
   padding-right: clamp(24px, 5vw, 64px);
 }
 #contact .section-head { margin-bottom: 1.5rem; }
 
-@media (max-width: 768px) {
+@media (max-width: 48em) {
   #contact .container-fluid {
     margin-left: 0;
     width: 100%;
@@ -115,7 +113,7 @@ const stripProtocol = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '')
 }
 
 .contact-note {
-  max-width: 640px;
+  max-width: 40rem;
   font-size: 0.95rem;
   line-height: 1.65;
   color: rgba(220,220,232,0.78);
@@ -147,11 +145,20 @@ const stripProtocol = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '')
   transform: translateX(4px);
 }
 
-@media (max-width: 800px) {
+@media (max-width: 50em) {
   .contact-grid { grid-template-columns: 1fr; }
 }
 
-@media (max-width: 767px) {
+/* Short laptop windows: keep the heading clear of the logo and the button on screen */
+@media (min-width: 48em) and (max-height: 47.5em) {
+  #contact .section-head { margin-bottom: 1rem; }
+  #contact .section-head .text-eyebrow { margin-bottom: 10px; }
+  #contact .section-head .text-display { font-size: clamp(2.25rem, min(6vw, 9vh), 4rem); }
+  .contact-card { padding: 16px 22px; }
+  .contact-note { margin-bottom: 1.1rem; line-height: 1.5; }
+}
+
+@media print, (max-width: 47.9375em), (max-height: 37.5em), (max-width: 61.25em) and (max-height: 56.1875em) {
   #contact {
     height: auto;
     min-height: 100svh;
@@ -162,16 +169,18 @@ const stripProtocol = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '')
     padding: clamp(80px, 12vh, 140px) 0;
   }
 
-  /* Contact: full-width, globe as subtle background */
+  /* Contact: full width, with the globe under the button */
   #contact {
-    padding-bottom: clamp(60px, 10vh, 100px);
+    --globe-w: min(76vw, 320px);
+    padding-bottom: calc(var(--globe-w) + 80px);
   }
+  #contact:not(:has(.globe-wrap)) { --globe-w: 0px; }
   #contact .container-fluid {
-    margin-left: 0;
+    margin-left: auto;
     width: 100%;
-    max-width: 100%;
-    padding-left: clamp(24px, 5vw, 48px);
-    padding-right: clamp(24px, 5vw, 48px);
+    max-width: 77.5rem;
+    padding-left: clamp(24px, 5vw, 64px);
+    padding-right: clamp(24px, 5vw, 64px);
   }
   #contact .section-head { margin-bottom: 1.5rem; }
 }

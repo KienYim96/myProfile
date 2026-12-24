@@ -1,5 +1,5 @@
 <template>
-  <div class="globe-wrap" aria-hidden="true">
+  <div v-if="!failed" class="globe-wrap" aria-hidden="true">
     <canvas ref="canvas" class="globe-canvas" data-cursor="Drag" />
   </div>
 </template>
@@ -8,6 +8,8 @@
 import { onMounted, onBeforeUnmount, ref } from 'vue'
 
 const canvas = ref<HTMLCanvasElement | null>(null)
+const failed = ref(false) // no WebGL, or a file didn't load: ContactSection takes back the space
+const asset = usePublicAsset()
 let animId = 0
 let renderer: any = null
 let scene: any = null
@@ -34,16 +36,16 @@ async function init(el: HTMLCanvasElement) {
   // ── Scene setup ────────────────────────────────────────────────────
   scene = new THREE.Scene()
   const camera = new THREE.PerspectiveCamera(45, el.clientWidth / el.clientHeight, 0.1, 1000)
-  camera.position.z = 2.6
+  camera.position.z = 2.8 // far enough that the atmosphere (r = 1.06) fits the 45° frustum
 
   renderer = new THREE.WebGLRenderer({ canvas: el, alpha: true, antialias: true })
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
-  renderer.setSize(el.clientWidth, el.clientHeight)
+  renderer.setSize(el.clientWidth, el.clientHeight, false) // false: CSS keeps control of the size
   renderer.setClearColor(0x000000, 0)
 
   // ── Earth sphere ───────────────────────────────────────────────────
   const loader  = new THREE.TextureLoader()
-  const texture = await new Promise<any>(resolve => loader.load('/earthlights1k.webp', resolve))
+  const texture = await new Promise<any>((resolve, reject) => loader.load(asset('/earthlights1k.webp'), resolve, undefined, reject))
   if (disposed) { texture.dispose(); return }
   const earth   = new THREE.Mesh(
     new THREE.SphereGeometry(1, 64, 64),
@@ -79,8 +81,9 @@ async function init(el: HTMLCanvasElement) {
   earth.add(halo)
 
   // ── Orient globe so KL faces camera at start ───────────────────────
-  earth.rotation.y = -(101.687 + 180) * (Math.PI / 180) + Math.PI
-  earth.rotation.x = -3.139 * (Math.PI / 180)
+  // latLngToVec3 puts lng L at (cos L, -sin L) in x/z, so L + 90° turns it to +z (the camera)
+  earth.rotation.y = -(101.687 + 90) * (Math.PI / 180)
+  earth.rotation.x = 3.139 * (Math.PI / 180)
 
   const render = () => renderer.render(scene, camera)
 
@@ -128,12 +131,10 @@ async function init(el: HTMLCanvasElement) {
 
   // ── Resize ─────────────────────────────────────────────────────────
   const onResize = () => {
-    if (!el.parentElement) return
-    const w = el.parentElement.clientWidth
-    const h = el.parentElement.clientHeight
-    camera.aspect = w / h
+    if (!el.clientHeight) return
+    camera.aspect = el.clientWidth / el.clientHeight // the canvas's own shape, or the globe turns oval
     camera.updateProjectionMatrix()
-    renderer.setSize(el.clientWidth, el.clientHeight)
+    renderer.setSize(el.clientWidth, el.clientHeight, false)
     render()
   }
   window.addEventListener('resize', onResize, { passive: true })
@@ -151,7 +152,8 @@ async function init(el: HTMLCanvasElement) {
 
     if (!isDragging) {
       // Auto-rotate + inertia decay when released
-      earth.rotation.y += (velX *= 0.95) || 0.0008
+      velX = Math.abs(velX) < 0.0008 ? 0 : velX * 0.95 // never reaches 0 on its own
+      earth.rotation.y += velX || 0.0008
       earth.rotation.x += (velY *= 0.95)
       earth.rotation.x = Math.max(-Math.PI / 2.5, Math.min(Math.PI / 2.5, earth.rotation.x))
     }
@@ -192,7 +194,11 @@ onMounted(() => {
     if (!entry?.isIntersecting) return
     observer?.disconnect()
     observer = null
-    init(el)
+    init(el).catch((e) => {
+      console.warn('Globe not shown:', e)
+      failed.value = true
+      renderer?.dispose()
+    })
   }, { rootMargin: '200px 0px' })
   observer.observe(el)
 })
@@ -224,16 +230,17 @@ onBeforeUnmount(() => {
 }
 .globe-canvas {
   cursor: grab;
+  touch-action: pan-y; /* sideways drags turn the globe, up and down still scrolls the page */
 }
 .globe-canvas:active {
   cursor: grabbing;
 }
 .globe-canvas {
-  width: min(52vh, 52vw);
-  height: min(52vh, 52vw);
+  width: min(52vh, 44vw); /* the text column starts at 48% */
+  height: min(52vh, 44vw);
   opacity: 0.9;
 }
-@media (max-width: 768px) {
+@media (max-width: 48em) {
   .globe-wrap {
     justify-content: center;
     padding-left: 0;
@@ -242,7 +249,9 @@ onBeforeUnmount(() => {
   }
   .globe-canvas { width: min(60vw, 280px); height: min(60vw, 280px); opacity: 0.5; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .globe-wrap { display: none; }
+/* Phone layout: a full globe below the button, in the space the section leaves for it */
+@media print, (max-width: 47.9375em), (max-height: 37.5em), (max-width: 61.25em) and (max-height: 56.1875em) {
+  .globe-wrap { justify-content: center; align-items: flex-end; padding: 0 0 40px; }
+  .globe-canvas { width: var(--globe-w); height: var(--globe-w); opacity: 0.9; }
 }
 </style>

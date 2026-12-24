@@ -34,16 +34,17 @@
 
 <script setup lang="ts">
 import { ref, onMounted, onBeforeUnmount } from 'vue'
-import { profile } from '~/data/profile'
+import { profile, projects } from '~/data/profile'
 
 const sections = [
   { id: 'about', label: 'About' },
   { id: 'skills', label: 'Skills' },
+  ...projects.map(p => ({ id: p.id, label: p.navLabel })),
   { id: 'projects', label: 'Work' },
   { id: 'contact', label: 'Contact' }
 ]
 
-const active = ref('about')
+const active = ref('') // empty on the hero, which has no dot
 let scrollFn: (() => void) | null = null
 
 function goTo(id: string) {
@@ -55,7 +56,7 @@ function goTo(id: string) {
 // pinned horizontal #projects section or IntersectionObserver timing.
 function updateActive() {
   const mark = window.innerHeight * 0.4
-  let current = sections[0]!.id
+  let current = ''
   for (const s of sections) {
     const el = document.getElementById(s.id)
     if (el && el.getBoundingClientRect().top <= mark) current = s.id
@@ -119,33 +120,36 @@ onBeforeUnmount(() => {
   gap: 22px;
   align-items: flex-end;
 }
+/* Only the dot takes clicks: the label lies over the content, the Kudenz video included */
 .side-dot {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  text-decoration: none;
-  flex-direction: row-reverse;
+  position: relative;
+  padding: 10px;
+  margin: -10px;
 }
 .dot {
+  display: block;
   width: 8px;
   height: 8px;
   border-radius: 50%;
   background: rgba(255,255,255,0.2);
   transition: background 0.25s ease, transform 0.25s ease;
-  flex-shrink: 0;
 }
 .dot-label {
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  pointer-events: none;
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.7rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: #8a8a92;
   opacity: 0;
-  transform: translateX(8px);
+  transform: translate(8px, -50%);
   transition: opacity 0.25s ease, transform 0.25s ease, color 0.25s ease;
   white-space: nowrap;
 }
-.side-dot:hover .dot-label { opacity: 1; transform: translateX(0); }
+.side-dot:hover .dot-label { opacity: 1; transform: translate(0, -50%); }
 .side-dot:hover .dot { background: #8a8a92; }
 .side-dot.active .dot {
   background: #f4a949;
@@ -153,11 +157,22 @@ onBeforeUnmount(() => {
 }
 .side-dot.active .dot-label {
   opacity: 1;
-  transform: translateX(0);
+  transform: translate(0, -50%);
   color: #f4a949;
 }
 
-@media (max-width: 1100px) {
+/* Too narrow for the label to sit beside the content: show it on hover only, on its own background */
+@media (max-width: 83.6875em) {
+  .side-dot.active:not(:hover):not(:focus-visible) .dot-label { opacity: 0; }
+  .dot-label { padding: 3px 8px; background: #141416; border-radius: 4px; }
+}
+
+/* Side margins narrower than the icons: move them out towards the edge */
+@media (max-width: 78.6875em) {
+  .rail-left { left: 10px; }
+}
+
+@media (max-width: 68.75em) {
   .rail { display: none; }
 }
 </style>

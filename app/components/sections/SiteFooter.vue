@@ -2,6 +2,7 @@
   <footer class="footer">
     <div class="container-fluid footer-inner">
       <span>© {{ profile.name }}</span>
+      <a :href="asset('/blog/from-cobol-to-fullstack/')">Blog</a>
       <span class="muted">Built with Nuxt · Tailwind · GSAP</span>
     </div>
   </footer>
@@ -9,6 +10,8 @@
 
 <script setup lang="ts">
 import { profile } from '~/data/profile'
+
+const asset = usePublicAsset()
 </script>
 
 <style scoped>
@@ -28,8 +31,10 @@ import { profile } from '~/data/profile'
   color: var(--c-muted);
 }
 
+.footer a { color: var(--c-accent); }
+.footer a:hover { color: var(--c-accent-hover); }
 
-@media (max-width: 800px) {
+@media (max-width: 50em) {
   .footer-inner { flex-direction: column; gap: 10px; }
 }
 </style>

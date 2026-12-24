@@ -1,5 +1,5 @@
 <template>
-  <section id="home" class="hero">
+  <section id="home" class="hero" aria-label="Home">
     <DecorShapes variant="hero" />
     <div class="hero-row container-fluid">
       <!-- Left: text content -->
@@ -9,17 +9,15 @@
           {{ profile.availability }}
         </p>
 
-        <h1 class="text-hero hero-name" data-hero-words data-split="words">
-          {{ profile.name }}
-        </h1>
+        <SplitText tag="h1" class="text-hero hero-name enter" style="--in: 0.15s" :text="profile.name" />
 
-        <p class="hero-sub" data-hero-sub>
+        <p class="hero-sub enter" style="--in: 0.65s">
           {{ profile.role }}<span class="accent">.</span>
         </p>
 
-        <p class="hero-tag" data-hero-tag>{{ fill(profile.tagline) }}</p>
+        <p class="hero-tag enter" style="--in: 0.85s">{{ fill(profile.tagline) }}</p>
 
-        <div class="hero-cta" data-hero-cta>
+        <div class="hero-cta enter" style="--in: 1.05s">
           <a v-magnetic href="#projects" class="btn-primary">View work</a>
           <a v-magnetic href="#contact" class="btn-ghost">Get in touch</a>
         </div>
@@ -27,19 +25,27 @@
 
       <!-- Right: code graphic -->
       <div class="hero-graphic" aria-hidden="true">
+        <div class="code-stage">
         <div class="code-window">
           <div class="code-window-bar">
             <span class="win-dot win-red"></span>
             <span class="win-dot win-yellow"></span>
             <span class="win-dot win-green"></span>
           </div>
-          <pre class="code-block"><code><span v-for="(line, i) in codeLines" :key="i" class="code-line" data-code-line><span v-for="(tok, j) in line" :key="j" :class="tok[0]">{{ tok[1] }}</span><span v-if="i === codeLines.length - 1" class="code-cursor" /></span></code></pre>
+          <pre class="code-block"><code><span v-for="(line, i) in codeLines" :key="i" class="code-line" :style="{ '--in': `${0.7 + i * 0.07}s` }"><span v-for="(tok, j) in line" :key="j" :class="tok[0]">{{ tok[1] }}</span><span v-if="i === codeLines.length - 1" class="code-cursor" /></span></code></pre>
+        </div>
+        <!-- The logo's three letters as keys -->
+        <div class="caps enter" style="--in: 0.9s">
+          <KeyCap name="cap-y" :depth="16" :seconds="9" eager />
+          <KeyCap name="cap-c" :depth="28" :seconds="7.5" :phase="0.4" eager />
+          <KeyCap name="cap-k" :depth="20" :seconds="8.5" :phase="0.7" eager />
+        </div>
         </div>
       </div>
     </div>
 
     <!-- Client marquee: two identical groups, the second hidden from AT, loop seamlessly -->
-    <div class="marquee" data-hero-marquee>
+    <div class="marquee enter" style="--in: 1.3s">
       <p class="marquee-label">Clients &amp; products</p>
       <div class="marquee-viewport">
         <div class="marquee-track">
@@ -55,7 +61,7 @@
 <script setup lang="ts">
 import { clients, fill, profile, yearsOfExperience } from '~/data/profile'
 
-// Code window content as [tokenClass, text] lines — revealed line by line on load
+// Code window content as [tokenClass, text] lines — typed in line by line on load
 type Tok = [string, string]
 const str = (v: string): Tok => ['cs', `'${v}'`]
 const p = (t: string): Tok => ['cp', t]
@@ -99,7 +105,7 @@ const codeLines: Tok[][] = [
   gap: 4rem;
   width: 100%;
 }
-@media (max-width: 767px) {
+@media (max-width: 47.9375em) {
   .hero-row { flex-direction: column-reverse; gap: 2rem; }
   .hero-graphic { padding-right: 0; max-width: 100%; }
   .code-window { max-width: 100%; font-size: 0.7rem; }
@@ -108,7 +114,7 @@ const codeLines: Tok[][] = [
 
 .hero-cont {
   flex: 0 0 50%;
-  max-width: 550px;
+  max-width: 34.375rem;
 }
 
 .hero-graphic {
@@ -118,6 +124,27 @@ const codeLines: Tok[][] = [
   align-items: center;
   padding-right: clamp(0px, 4vw, 60px);
 }
+
+/* Code window with the Y, C and K keys along its lower edge */
+.code-stage {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  margin-bottom: 9vh;
+}
+.caps {
+  --cap: min(33%, 20vh); /* three keys, so never wider than the row */
+  position: absolute;
+  left: -16%;
+  right: -12%;
+  top: 100%;
+  margin-top: max(-6.5vh, -58px); /* overlap the window's edge, not its last line of code */
+  display: flex;
+  justify-content: space-between;
+}
+.caps .cap { flex: none; width: var(--cap); }
+.caps .cap:nth-child(2) { margin-top: 4vh; }
+.caps .cap:nth-child(3) { margin-top: -2vh; }
 
 /* Code window graphic */
 .code-window {
@@ -232,7 +259,7 @@ const codeLines: Tok[][] = [
 .hero-tag {
   font-size: clamp(1rem, 1.4vw, 1.15rem);
   line-height: 1.65;
-  max-width: 560px;
+  max-width: 35rem;
   color: rgba(220,220,232,0.78);
   margin: 0 0 2.5rem;
 }
@@ -282,6 +309,20 @@ const codeLines: Tok[][] = [
   -webkit-text-stroke-color: var(--c-accent);
 }
 
+/* Entrance. In CSS, so it starts with the first paint: a script would come later and hide
+   text that is already being read */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .enter { animation: enter 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--in) backwards; }
+  .code-line { animation: type-in 0.32s ease-out var(--in) backwards; }
+}
+@keyframes enter {
+  from { opacity: 0; transform: translateY(28px); }
+}
+@keyframes type-in {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
 /* ── Client marquee ─────────────────────────────────────────── */
 .marquee {
   position: absolute;
@@ -291,7 +332,7 @@ const codeLines: Tok[][] = [
   display: flex;
   align-items: center;
   gap: 28px;
-  padding: 0 0 0 max(calc((100vw - 1240px) / 2 + clamp(24px, 5vw, 64px)), clamp(24px, 5vw, 64px)); /* align with .container-fluid content */
+  padding: 0 0 0 max(calc((100vw - 77.5rem) / 2 + clamp(24px, 5vw, 64px)), clamp(24px, 5vw, 64px)); /* align with .container-fluid content */
   z-index: 2;
 }
 .marquee-label {
@@ -354,7 +395,25 @@ const codeLines: Tok[][] = [
   justify-content: center;
 }
 
-@media (max-width: 767px) {
+/* Little room beside the window: keep the keys inside the screen */
+@media (max-width: 68.75em) {
+  .caps { left: -10%; right: -4%; }
+}
+
+/* Short laptop windows: scale with the height so the buttons stay clear of the client strip */
+@media (min-width: 48em) and (max-height: 51.1875em) {
+  .hero { padding: 60px 0 84px; }
+  .availability { margin-bottom: 3vh; }
+  .hero-name { font-size: clamp(3.5rem, min(11vw, 16.5vh), 9.5rem); }
+  .hero-sub { font-size: clamp(1.4rem, min(4vw, 5.5vh), 2.6rem); margin-bottom: 2vh; }
+  .hero-tag { margin-bottom: 3.5vh; }
+}
+@media (min-width: 48em) and (max-height: 43.75em) {
+  .code-block { font-size: 0.7rem; line-height: 1.5; padding: 14px 24px 18px; }
+  .code-line { min-height: 1.5em; }
+}
+
+@media print, (max-width: 47.9375em), (max-height: 37.5em), (max-width: 61.25em) and (max-height: 56.1875em) {
   /* Disable section snap on mobile — janky with dynamic browser chrome */
   .hero {
     height: auto;
@@ -376,8 +435,13 @@ const codeLines: Tok[][] = [
   }
   .marquee-viewport { width: 100%; }
 
-  /* Hero: hide code window on very small screens to save space */
-  .hero-graphic { display: none; }
+  /* No room for the code window: keep only the three keys, in the flow under the buttons */
+  .code-window { display: none; }
+  .hero-graphic { display: block; flex: none; width: 100%; max-width: 420px; padding: 0; margin-top: 2rem; }
+  .code-stage { max-width: none; margin: 0; }
+  .caps { --cap: 34%; position: relative; inset: auto; margin: 0 -2%; }
+  .caps .cap:nth-child(2) { margin-top: 14px; }
+  .caps .cap:nth-child(3) { margin-top: -10px; }
   .hero { min-height: 100svh; padding: 12vh 0 6vh; }
   .hero-row { flex-direction: column; gap: 0; }
   .hero-cont { width: 100%; max-width: 100%; }

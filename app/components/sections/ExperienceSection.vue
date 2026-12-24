@@ -3,10 +3,8 @@
     <DecorShapes variant="projects" />
     <!-- Heading sits as absolute overlay — does not scroll with cards -->
     <div class="container-fluid h-head">
-      <p class="text-eyebrow" data-reveal>03 · Experience</p>
-      <h2 class="text-display" data-section-heading data-split="words">
-        Selected work
-      </h2>
+      <p class="text-eyebrow" data-reveal>04 · Experience</p>
+      <SplitText class="text-display" data-section-heading text="Selected work" />
       <div class="h-nav">
         <button type="button" class="h-btn" aria-label="Previous role" :disabled="index === 0" @click="goTo(index - 1, true)">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
@@ -41,7 +39,7 @@
               v-if="role.logo"
               class="role-logo"
               :class="{ 'role-logo--color': role.logoKeepColor, 'role-logo--square': role.logoSquare }"
-              :src="role.logo"
+              :src="asset(role.logo)"
               :alt="role.org"
               loading="lazy"
             />
@@ -52,10 +50,15 @@
             <ul class="role-stack" aria-label="Stack">
               <li v-for="tech in role.stack" :key="tech" class="chip chip--mono">{{ tech }}</li>
             </ul>
+            <a v-if="role.link" class="arrow-link role-link" :href="asset(role.link.href)">
+              {{ role.link.label }}
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
           </div>
 
           <aside class="role-side">
             <span class="role-ghost" aria-hidden="true">{{ pad(i + 1) }}</span>
+            <KeyCap :name="role.art" class="role-cap" :depth="18" :phase="i / roles.length" aria-hidden="true" />
             <template v-if="clientsIn(role.body).length">
               <p class="role-side-label">Clients &amp; products</p>
               <ul class="role-clients">
@@ -77,6 +80,7 @@
 import { clientsIn, roles } from '~/data/profile'
 
 const { cardIndex: index, goToCard: goTo } = useFullpageState()
+const asset = usePublicAsset()
 const pad = (n: number) => String(n).padStart(2, '0')
 </script>
 
@@ -174,7 +178,9 @@ const pad = (n: number) => String(n).padStart(2, '0')
   list-style: none;
 }
 
-/* ── Side column: giant index + client chips ─────────────────── */
+.role-link { margin-top: 20px; }
+
+/* ── Side column: industry key, giant index, client chips ─────────────────── */
 .role-side {
   position: relative;
   align-self: stretch;
@@ -196,6 +202,11 @@ const pad = (n: number) => String(n).padStart(2, '0')
   -webkit-text-stroke: 1px rgba(244, 169, 73, 0.22);
   pointer-events: none;
   user-select: none;
+}
+.role-cap {
+  position: relative;
+  width: min(100%, 34vh, 320px);
+  margin: 0 0 clamp(8px, 2vh, 22px) -6%;
 }
 .role-side-label {
   position: relative;
@@ -306,16 +317,17 @@ const pad = (n: number) => String(n).padStart(2, '0')
   flex-direction: row;
   gap: 0;
   padding: 0;
-  width: max-content;
+  width: 100%;
   height: 100%;
 }
 
 .timeline.horizontal-track .role {
-  flex: 0 0 100vw;
-  width: 100vw;
+  /* as wide as the scroller, which useFullpage steps by; 100vw would include the scrollbar */
+  flex: 0 0 100%;
+  width: 100%;
   height: 100%;
   /* horizontal padding aligns cards with the .container-fluid heading */
-  padding: clamp(150px, 24vh, 220px) max(calc((100vw - 1240px) / 2 + clamp(24px, 5vw, 64px)), clamp(24px, 5vw, 64px)) clamp(60px, 8vh, 100px);
+  padding: clamp(150px, 24vh, 220px) max(calc((100% - 77.5rem) / 2 + clamp(24px, 5vw, 64px)), clamp(24px, 5vw, 64px)) clamp(60px, 8vh, 100px);
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
   gap: clamp(40px, 6vw, 100px);
@@ -334,7 +346,14 @@ const pad = (n: number) => String(n).padStart(2, '0')
   max-width: 680px;
 }
 
-@media (max-width: 800px) {
+/* Short laptop windows: keep the heading clear of the site's logo, and the arrows of the card's */
+@media (min-width: 48em) and (max-height: 43.75em) {
+  .h-head { top: 56px; }
+  .h-head .text-display { font-size: 2.5rem; }
+  .h-nav { margin-top: 14px; }
+}
+
+@media print, (max-width: 47.9375em), (max-height: 37.5em), (max-width: 61.25em) and (max-height: 56.1875em) {
   .role:hover { padding-left: 0; }
 
   /* Horizontal section → vertical stack on mobile */
@@ -357,6 +376,8 @@ const pad = (n: number) => String(n).padStart(2, '0')
   .timeline.horizontal-track {
     flex-direction: column;
     width: 100%;
+    max-width: 77.5rem; /* centred like .container-fluid, clear of the side icons */
+    margin: 0 auto;
     padding: 0 clamp(24px, 5vw, 64px);
     gap: 0;
   }
@@ -368,6 +389,7 @@ const pad = (n: number) => String(n).padStart(2, '0')
     border: none;
     border-top: 1px solid rgba(255,255,255,0.08);
     border-radius: 0;
+    position: relative;
     padding: 30px 0;
     scroll-snap-align: none;
   }
@@ -379,7 +401,8 @@ const pad = (n: number) => String(n).padStart(2, '0')
   .h-progress { display: none; }
   .timeline.horizontal-track .role { display: block; }
   .role-ghost { display: none; }
-  .role-side { margin-top: 22px; }
+  .role-side { margin-top: 22px; position: static; }
+  .role-cap { position: absolute; top: 14px; right: -10px; width: 118px; margin: 0; }
   .role-side-label { margin-bottom: 12px; }
   .h-head { position: static; padding: 0 clamp(24px, 5vw, 64px); margin-bottom: 2rem; }
 }

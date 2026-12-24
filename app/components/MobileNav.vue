@@ -52,15 +52,16 @@
 
 <script setup lang="ts">
 import { ref, onMounted, onBeforeUnmount } from 'vue'
-import { profile } from '~/data/profile'
+import { profile, projects } from '~/data/profile'
 
 const isOpen = ref(false)
 
 const sections = [
   { id: 'about',    num: '01', label: 'About' },
   { id: 'skills',   num: '02', label: 'Skills' },
-  { id: 'projects', num: '03', label: 'Experience' },
-  { id: 'contact',  num: '04', label: 'Contact' }
+  ...projects.map(p => ({ id: p.id, num: '03', label: p.navLabel })),
+  { id: 'projects', num: '04', label: 'Experience' },
+  { id: 'contact',  num: '05', label: 'Contact' }
 ]
 
 function toggle() { isOpen.value = !isOpen.value }
@@ -143,12 +144,13 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
   border-left: 1px solid rgba(255,255,255,0.08);
   z-index: 1000;
   overflow-y: auto;
+  overscroll-behavior: contain;
 }
 .overlay-nav-inner {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  height: 100%;
+  min-height: 100%; /* not height: on short screens the first links would sit above the top, out of reach */
   padding: 80px 40px 48px;
 }
 
@@ -206,7 +208,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
 }
 
 /* ── Visibility: only show at ≤1100px ─────────── */
-@media (max-width: 1100px) {
+@media (max-width: 68.75em) {
   .hamburger { display: flex; }
 }
 

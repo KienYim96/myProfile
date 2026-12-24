@@ -5,16 +5,24 @@
   <AnimatedBg />
   <CustomCursor />
   <SiteBrand />
-  <SideRails />
-  <MobileNav />
+  <template v-if="home">
+    <SideRails />
+    <MobileNav />
+  </template>
   <NuxtPage />
 </template>
 
 <script setup lang="ts">
 import { onMounted, onBeforeUnmount, ref } from 'vue'
 
-useRevealAnimations()
-useFullpage()
+// The section nav, paging and reveals belong to the one-page portfolio; a blog post just scrolls.
+// They are set up once, so links between the pages must be plain <a> (a full load), not <NuxtLink>.
+const home = useRoute().path === '/'
+if (home) {
+  useRevealAnimations()
+  useFullpage()
+  useParallax()
+}
 
 // Top scroll-progress bar. Written straight to the element's transform:
 // a CSS variable on <html> would invalidate every element's style each frame.

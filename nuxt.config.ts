@@ -1,4 +1,7 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+// Paths in app.head don't get the base URL added, so the tab icon needs it by hand
+const base = (process.env.NUXT_APP_BASE_URL || '/').replace(/\/?$/, '/')
+
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
@@ -26,6 +29,7 @@ export default defineNuxtConfig({
         { property: 'og:type', content: 'website' }
       ],
       link: [
+        { rel: 'icon', href: `${base}favicon.ico`, sizes: '16x16 32x32 48x48' },
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
         { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;500&display=swap' }

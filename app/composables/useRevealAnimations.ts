@@ -1,41 +1,20 @@
 import { onBeforeUnmount, onMounted } from 'vue'
 
 /**
- * GSAP entrance + scroll-triggered reveals, driven by data attributes:
- *   data-split="words"     split heading into word/letter spans (hover effects)
- *   data-hero-*            hero entrance timeline
- *   data-section-heading   word reveal on scroll
+ * GSAP scroll-triggered reveals, driven by data attributes:
+ *   data-section-heading   word reveal on scroll (on a <SplitText>)
  *   data-reveal            single element reveal
- *   data-reveal-group/-item staggered children
- *   data-counter/-suffix   count-up number
- *   data-code-line         hero code window, typed in line by line
- *   data-hero-marquee      hero client marquee
+ *   data-reveal-group/-item staggered children; the group's value can set its own start,
+ *                          e.g. "top bottom" for a low group that never gets above 88%
+ *   data-counter           count-up to the number the element shows
  *   data-ghost             giant outlined section number
  * Skipped entirely under prefers-reduced-motion (content is already visible).
+ * The hero's entrance is CSS (HeroSection), so it can start with the first paint.
  */
 export function useRevealAnimations() {
   let scrollTrigger: any = null
 
-  // Split into letters for the hover effect, but keep it readable as one phrase
-  function splitWords() {
-    document.querySelectorAll<HTMLElement>('[data-split="words"]').forEach((el) => {
-      if (el.dataset.splitDone === '1') return
-      const text = (el.textContent ?? '').trim()
-      el.setAttribute('aria-label', text)
-      el.innerHTML = text
-        .split(/\s+/)
-        .filter(Boolean)
-        .map((w) => {
-          const letters = w.split('').map((c) => `<span class="letter">${c}</span>`).join('')
-          return `<span class="word-wrap" aria-hidden="true"><span class="word">${letters}</span></span>`
-        })
-        .join(' ')
-      el.dataset.splitDone = '1'
-    })
-  }
-
   onMounted(async () => {
-    splitWords()
     if (prefersReducedMotion()) return
 
     const gsapMod = await import('gsap')
@@ -52,54 +31,41 @@ export function useRevealAnimations() {
     const onScroll = (trigger: Element, start = 'top 88%') =>
       ({ trigger, start, toggleActions: 'play none none none' })
 
-    // ── Hero entrance ─────────────────────────────────────────────────
-    const heroWords = document.querySelectorAll('[data-hero-words] .word')
-    if (heroWords.length) reveal(heroWords, { yPercent: 110 }, { duration: 1.1, stagger: 0.06, ease: 'expo.out', delay: 0.15 })
-    const heroParts: [string, number, number, number][] = [
-      ['[data-hero-sub]', 28, 0.9, 0.65],
-      ['[data-hero-tag]', 24, 0.8, 0.85],
-      ['[data-hero-cta]', 24, 0.8, 1.05]
-    ]
-    for (const [sel, y, duration, delay] of heroParts) {
-      const el = document.querySelector(sel)
-      if (el) reveal(el, { y }, { duration, ease: 'expo.out', delay })
-    }
-
-    // Code window types in line by line, then the client marquee fades up
-    const codeLines = document.querySelectorAll('[data-code-line]')
-    if (codeLines.length) {
-      gsap.fromTo(codeLines, { clipPath: 'inset(0 100% 0 0)' }, {
-        clipPath: 'inset(0 0% 0 0)', duration: 0.32, stagger: 0.07, ease: 'power2.out', delay: 0.7, clearProps: 'clipPath'
+    // Whatever is on screen by now has been readable since the first paint: don't hide it again
+    const offScreen = (selector: string) =>
+      [...document.querySelectorAll<HTMLElement>(selector)].filter((el) => {
+        const { top, bottom } = el.getBoundingClientRect()
+        return top >= window.innerHeight || bottom <= 0
       })
-    }
-    const marquee = document.querySelector('[data-hero-marquee]')
-    if (marquee) reveal(marquee, { y: 20 }, { duration: 1, ease: 'expo.out', delay: 1.3 })
 
-    // ── Scroll-triggered reveals ──────────────────────────────────────
     // Giant outlined section numbers drift up into place
-    document.querySelectorAll('[data-ghost]').forEach((el) => {
+    offScreen('[data-ghost]').forEach((el) => {
       reveal(el, { yPercent: 25 }, { duration: 1.6, ease: 'expo.out', scrollTrigger: onScroll(el.parentElement!, 'top 70%') })
     })
-    document.querySelectorAll('[data-section-heading]').forEach((heading) => {
+    offScreen('[data-section-heading]').forEach((heading) => {
       const words = heading.querySelectorAll('.word')
       if (words.length) reveal(words, { yPercent: 110 }, { duration: 1.0, stagger: 0.07, ease: 'expo.out', scrollTrigger: onScroll(heading, 'top 85%') })
     })
-    document.querySelectorAll('[data-reveal]').forEach((el) => {
+    offScreen('[data-reveal]').forEach((el) => {
       reveal(el, { y: 36 }, { duration: 0.85, ease: 'expo.out', scrollTrigger: onScroll(el) })
     })
-    document.querySelectorAll('[data-reveal-group]').forEach((group) => {
+    const groupStart = (group: Element) => group.getAttribute('data-reveal-group') || undefined
+    offScreen('[data-reveal-group]').forEach((group) => {
       const items = group.querySelectorAll('[data-reveal-item]')
-      if (items.length) reveal(items, { y: 40 }, { duration: 0.8, stagger: 0.07, ease: 'expo.out', scrollTrigger: onScroll(group) })
+      if (items.length) reveal(items, { y: 40 }, { duration: 0.8, stagger: 0.07, ease: 'expo.out', scrollTrigger: onScroll(group, groupStart(group)) })
     })
-    document.querySelectorAll<HTMLElement>('[data-counter]').forEach((el) => {
-      const target = parseInt(el.dataset.counter || '0')
+    offScreen('[data-counter]').forEach((el) => {
+      // From the text, which Vue corrects on load; attributes keep their build-time value
+      const text = el.textContent ?? ''
+      const target = parseInt(text)
       if (!target) return
-      const suffix = el.dataset.suffix || ''
+      const suffix = text.slice(String(target).length)
       const obj = { v: 0 }
-      el.textContent = 0 + suffix
+      // Together with its group's fade-in: any later and the final number would show first
+      const group = el.closest('[data-reveal-group]') ?? el
       gsap.to(obj, {
         v: target, duration: 1.6, ease: 'expo.out',
-        scrollTrigger: onScroll(el, 'top 85%'),
+        scrollTrigger: onScroll(group, groupStart(group)),
         onUpdate: () => { el.textContent = Math.floor(obj.v) + suffix }
       })
     })

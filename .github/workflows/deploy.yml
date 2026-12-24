@@ -1,8 +1,8 @@
 # Builds the Nuxt 4 portfolio on every push to `main` and deploys to GitHub Pages.
 # Setup:
 #   1. Repo Settings → Pages → Source: "GitHub Actions"
-#   2. If this is a project repo (not <user>.github.io), set
-#      NUXT_APP_BASE_URL=/<repo-name>/ in repo Settings → Secrets and variables → Actions → Variables
+# The base URL (/<repo-name>/ for a project repo, / for a custom domain) is read from the Pages
+# settings. Set the NUXT_APP_BASE_URL repo variable only to override it.
 name: Deploy Nuxt 4 site to GitHub Pages
 
 on:
@@ -27,9 +27,8 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Setup pnpm
+        # Version comes from `packageManager` in package.json; also setting it here makes the action fail
         uses: pnpm/action-setup@v4
-        with:
-          version: 9
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -38,6 +37,7 @@ jobs:
           cache: pnpm
 
       - name: Setup Pages
+        id: pages
         uses: actions/configure-pages@v5
 
       - name: Install dependencies
@@ -45,7 +45,7 @@ jobs:
 
       - name: Generate static site
         env:
-          NUXT_APP_BASE_URL: ${{ vars.NUXT_APP_BASE_URL || '/' }}
+          NUXT_APP_BASE_URL: ${{ vars.NUXT_APP_BASE_URL || format('{0}/', steps.pages.outputs.base_path) }}
         run: pnpm run generate
 
       - name: Upload artifact

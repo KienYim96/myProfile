@@ -49,6 +49,9 @@
   overflow: hidden;
   vertical-align: top;
   padding-bottom: 0.08em;
+  /* Negative letter-spacing pulls the box in past the last glyph; widen the mask, not the layout */
+  padding-right: 0.08em;
+  margin-right: -0.08em;
 }
 .word {
   display: inline-block;
@@ -107,7 +110,7 @@ body::before {
    ============================================================ */
 .container-fluid {
   width: 100%;
-  max-width: 1240px;
+  max-width: 77.5rem;
   margin-left: auto;
   margin-right: auto;
   padding-left: clamp(24px, 5vw, 64px);
@@ -179,12 +182,14 @@ body::before {
 
 /* Desktop paging is JS-driven (useFullpage) — scroll-behavior must stay auto
    there, or every per-frame scrollTo becomes its own smooth scroll */
-@media (max-width: 767px) {
-  html { scroll-behavior: smooth; }
+@media print, (max-width: 47.9375em), (max-height: 37.5em), (max-width: 61.25em) and (max-height: 56.1875em) {
+  /* The class comes with the first click: before that, a smooth scroll would also slow down the
+     browser's own jump on reload or to a /#section link, and the scripts would cut it off */
+  html.smooth { scroll-behavior: smooth; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  html.smooth { scroll-behavior: auto; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
@@ -207,7 +212,8 @@ body::before {
   outline-offset: 3px;
   border-radius: 4px;
 }
-main:focus { outline: none; }
+main:focus,
+main > section:focus { outline: none; }
 
 .skip-link {
   position: fixed;
@@ -246,13 +252,18 @@ main:focus { outline: none; }
   user-select: none;
 }
 .section > .container-fluid { position: relative; z-index: 1; }
-@media (max-width: 767px) {
+
+/* Set by useParallax on sections that are not on screen */
+.offscreen *, .offscreen *::before, .offscreen *::after { animation-play-state: paused !important; }
+@media (max-width: 47.9375em) {
   .ghost-num { font-size: 10rem; bottom: auto; top: 40px; }
 }
 
 /* Native cursor hidden only when the custom one is active (fine pointer, motion OK) */
 .has-cursor,
 .has-cursor * { cursor: none !important; }
+/* The custom cursor can't draw over a fullscreen video, so bring the native one back */
+video:fullscreen { cursor: auto !important; }
 
 /* Pill tags (Experience clients + stack) */
 .chip {
@@ -277,4 +288,20 @@ main:focus { outline: none; }
   font-size: 0.72rem;
   letter-spacing: 0.04em;
   color: var(--c-muted);
+}
+
+/* ============================================================
+   PRINT / SAVE AS PDF — with the phone layout, see useMotion.ts
+   ============================================================ */
+@media print {
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  /* Sections that were never scrolled to are still hidden, waiting for their reveal */
+  [data-reveal], [data-reveal-item], .word { opacity: 1 !important; transform: none !important; }
+  /* Glowing dots print as solid squares, and the wires are wide enough to shrink the whole page */
+  .wires, .fly-x { display: none !important; }
+  /* Fixed layers would repeat on every page */
+  body::before, .bg-orbs, .cursor, .scroll-progress, .skip-link, .brand, .hamburger, .rail { display: none !important; }
+  /* Drawn only once Contact has been on screen: without it there is just a gap */
+  .globe-wrap { display: none !important; }
+  #contact { --globe-w: 0px !important; }
 }

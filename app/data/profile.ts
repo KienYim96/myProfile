@@ -1,4 +1,4 @@
-import type { MetaItem, Profile, Role, SkillGroup, Stat } from '~/types/profile'
+import type { MetaItem, Profile, Project, Role, SkillGroup, Stat } from '~/types/profile'
 
 // Single source of truth for site content (mirrors Kien_CV2025_May.pdf).
 // TODO(owner): add the most recent role (after Apr 2025) at the top of `roles`.
@@ -12,7 +12,7 @@ export const profile: Profile = {
   location: 'Kuala Lumpur, Malaysia',
   locations: ['KL', 'Singapore'],
   email: 'kienyim@gmail.com',
-  github: 'https://github.com/kienyim',
+  github: 'https://github.com/SpaceX-CK',
   linkedin: '',
   stack: ['Vue.js', 'Laravel', 'TypeScript', 'MySQL'],
   careerStart: '2020-01',
@@ -46,7 +46,7 @@ export const stats = (): Stat[] => [
 export const meta: MetaItem[] = [
   { label: 'Languages', value: 'Chinese · Cantonese · English · Malay' },
   { label: 'Certifications', value: 'Scrum Fundamentals · Six Sigma Yellow Belt · Digital Marketing Fundamentals' },
-  { label: 'Education', value: 'BSc Software Engineering · Asia Pacific University (APU), KL' }
+  { label: 'Education', value: 'Bachelor in IT (Software Engineering) · Asia Pacific University (APU), KL' }
 ]
 
 export const skillGroups: SkillGroup[] = [
@@ -76,7 +76,7 @@ export const skillGroups: SkillGroup[] = [
     label: 'CMS & Tools',
     items: [
       { name: 'WordPress', icon: 'simple-icons:wordpress' },
-      { name: 'Adobe Experience Manager' },
+      { name: 'Adobe Experience Manager', icon: 'simple-icons:adobe' },
       { name: 'Webpack', icon: 'simple-icons:webpack' },
       { name: 'Git / Bitbucket', icon: 'simple-icons:git' },
       { name: 'Jira', icon: 'simple-icons:jira' }
@@ -103,20 +103,106 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     label: 'AI & Automation',
+    wide: true,
+    // Shown three per row: tools, building blocks, prompting, media
     items: [
       { name: 'Claude / Claude Code', icon: 'simple-icons:anthropic' },
-      { name: 'Gemini', icon: 'simple-icons:googlegemini' },
+      { name: 'Gemini API', icon: 'simple-icons:googlegemini' },
+      { name: 'MCP Integration', icon: 'simple-icons:modelcontextprotocol' },
+      { name: 'n8n AI Workflows', icon: 'simple-icons:n8n' },
+      { name: 'AI Agents' },
+      { name: 'LLM API Integration' },
       { name: 'Prompt Engineering' },
       { name: 'Context Engineering' },
-      { name: 'AI Agent Harness' },
-      { name: 'n8n Workflows', icon: 'simple-icons:n8n' }
+      { name: 'Structured Output' },
+      { name: 'AI Image Generation' },
+      { name: 'Text-to-Speech & Whisper' },
+      { name: 'AI Video Automation' }
     ]
   }
 ]
 
+// Not from the CV: checked against the pipeline's code and run history.
+// 149 YouTube uploads were recorded between Jun and Dec 2026.
+export const projects: Project[] = [{
+  id: 'kudenz',
+  navLabel: 'Kudenz',
+  kind: 'Personal project',
+  name: 'Kudenz, an AI-written article site',
+  headline: 'AI writes, automation ships',
+  period: '2025 — Present',
+  summary:
+    'Kudenz starts itself at midnight. AI plans each article, writes it, and makes the cover. Automation links the steps. I built the **n8n workflows** for planning and covers. A teammate built the **Laravel** app.',
+  link: { label: '300+ articles on kudenz.com', href: 'https://kudenz.com' },
+  video: {
+    src: '/kudenz-intro.mp4',
+    poster: '/kudenz-intro.jpg',
+    label: 'Kudenz intro: how AI and automation take an article from idea to live page. 40 seconds, no sound.'
+  },
+  steps: [
+    { title: 'Plan', tags: ['AI', 'Automation'], body: 'At midnight the app calls n8n, which asks Gemini for a topic, tone, and audience.' },
+    { title: 'Write', tags: ['AI', 'Automation'], body: 'AI writes in four passes. Laravel jobs run each pass and start the next.' },
+    { title: 'Illustrate', tags: ['AI', 'Automation'], body: 'A second n8n workflow writes the prompt, makes the cover, and uploads it.' },
+    { title: 'Review', tags: ['Human'], body: 'Any draft can be edited, published, or rejected in the admin.' },
+    { title: 'Publish', tags: ['Automation'], body: 'A daily job puts the next ready draft live at 10:00.' }
+  ],
+  challenges: [
+    {
+      title: 'Plans the app can trust',
+      body: 'The planning agent answers in a fixed JSON format, and the app checks the values before any writing starts.'
+    },
+    {
+      title: 'Staying under the rate limit',
+      body: 'When Gemini made the images, I added random waits between requests to stay under its per-minute limit.'
+    },
+    {
+      title: 'One run, two images',
+      body: 'Each run makes a wide cover and a thumbnail, converts them, and uploads both to the app.'
+    }
+  ],
+  stack: ['n8n', 'Gemini', 'FLUX', 'Laravel', 'Filament', 'REST API']
+}, {
+  id: 'video-pipeline',
+  navLabel: 'Videos',
+  kind: 'Project',
+  name: 'AI article-to-video pipeline',
+  headline: 'Articles in, videos out',
+  period: 'Jun 2026 — Present',
+  summary:
+    'Turns **Kudenz** articles into narrated short videos, then schedules them on **YouTube, Facebook, and Instagram**. I built the automation around **MoneyPrinterTurbo**, an open-source video generator.',
+  art: '/graphics/article-to-video.webp',
+  stats: [
+    { value: 140, suffix: '+', label: 'Videos sent to YouTube' },
+    { value: 3, suffix: '', label: 'Platforms' }
+  ],
+  steps: [
+    { title: 'Script', tags: ['AI'], body: 'An LLM rewrites the article as a one-minute script, sized to the speaking pace.' },
+    { title: 'Voice', tags: ['AI'], body: 'Text-to-speech narrates it in the voice set for that author profile.' },
+    { title: 'Video', tags: ['Automation'], body: 'MoneyPrinterTurbo combines stock footage, narration, and captions.' },
+    { title: 'Handoff', tags: ['Automation'], body: 'The video goes to Google Drive, and a webhook starts the n8n workflow.' },
+    { title: 'Publish', tags: ['Automation'], body: 'n8n uploads to YouTube and Facebook, then queues the Instagram posts.' }
+  ],
+  challenges: [
+    {
+      title: 'Captions that match the voice',
+      body: 'Estimated caption times drifted from the narration, so I take the timing from Whisper instead.'
+    },
+    {
+      title: 'Scheduling on Instagram',
+      body: 'Its API has no scheduling, so I built a queue in n8n that publishes each post when it is due.'
+    },
+    {
+      title: 'Control during a run',
+      body: 'A small web page starts, pauses, and resumes runs, and can repost a video to chosen platforms.'
+    }
+  ],
+  stack: ['Python', 'n8n', 'Gemini', 'Whisper', 'Docker', 'Google Drive API']
+}]
+
 export const roles: Role[] = [
   {
     org: 'Beyondsoft',
+    art: 'role-healthcare',
     logo: '/logos/beyondsoft.png',
     period: 'Jan 2024 — Apr 2025',
     title: 'Senior Software Engineer · Healthcare & Public Sector',
@@ -126,6 +212,7 @@ export const roles: Role[] = [
   },
   {
     org: 'Hytech',
+    art: 'role-fintech',
     logo: '/logos/hytech.svg',
     period: 'May 2023 — Dec 2023',
     title: 'Software Engineer · Fintech',
@@ -135,6 +222,7 @@ export const roles: Role[] = [
   },
   {
     org: 'C-Speed',
+    art: 'role-delivery',
     logo: '/logos/cspeed.png',
     logoSquare: true,
     period: 'May 2022 — May 2023',
@@ -145,6 +233,7 @@ export const roles: Role[] = [
   },
   {
     org: 'GrowthOps',
+    art: 'role-marketing',
     logo: '/logos/growthops.png',
     period: 'Sep 2021 — May 2022',
     title: 'Frontend Web Developer · Brand & Marketing',
@@ -154,6 +243,7 @@ export const roles: Role[] = [
   },
   {
     org: 'Space X Tech',
+    art: 'role-web',
     period: 'Jan 2020 — Aug 2021',
     title: 'Frontend Web Developer · Web & CMS',
     body:
@@ -162,13 +252,15 @@ export const roles: Role[] = [
   },
   {
     org: 'Prestige Atlantic Asia',
+    art: 'role-erp',
     logo: '/logos/prestige.png',
     logoKeepColor: true,
     period: 'Jul 2018 — Sep 2018',
     title: 'R&D Intern',
     body:
       'Debugged production COBOL-based ERP for paper & packaging manufacturing. Prototyped an Android barcode-scanning app to automate invoice processing.',
-    stack: ['COBOL', 'Android', 'ERP']
+    stack: ['COBOL', 'Android', 'ERP'],
+    link: { label: 'Blog: From COBOL intern to full-stack', href: '/blog/from-cobol-to-fullstack/' }
   }
 ]
 

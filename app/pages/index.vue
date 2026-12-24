@@ -3,6 +3,7 @@
     <HeroSection />
     <AboutSection />
     <SkillsSection />
+    <ProjectSection v-for="p in projects" :key="p.id" :project="p" />
     <ExperienceSection />
     <ContactSection />
     <SiteFooter />
@@ -10,11 +11,12 @@
 </template>
 
 <script setup lang="ts">
-import { fill } from '~/data/profile'
+import { profile, projects } from '~/data/profile'
 
-const description = fill('Full-Stack Developer · Vue + Laravel · {years} years shipping healthcare, fintech, and brand-marketing web applications across Malaysia & Singapore.')
+// The start year, not {years}: nothing updates these between builds
+const since = profile.careerStart.slice(0, 4)
 useSeoMeta({
-  description,
-  ogDescription: fill('Vue + Laravel · {years} years · KL / Singapore')
+  description: `Full-Stack Developer · Vue + Laravel · Shipping healthcare, fintech, and brand-marketing web applications across Malaysia & Singapore since ${since}.`,
+  ogDescription: `Vue + Laravel · since ${since} · KL / Singapore`
 })
 </script>

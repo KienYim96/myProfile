@@ -1,13 +1,10 @@
 <template>
-  <section id="about" class="section">
-    <DecorShapes variant="about" />
-    <span class="ghost-num" aria-hidden="true" data-ghost>01</span>
+  <section id="about" class="section" aria-label="About">
+    <CitySkyline />
     <div class="container-fluid">
       <div class="section-head">
         <p class="text-eyebrow" data-reveal>01 · About</p>
-        <h2 class="text-display" data-section-heading data-split="words">
-          Building software that matters
-        </h2>
+        <SplitText class="text-display" data-section-heading text="Building software that matters" />
       </div>
 
       <div class="about-grid">
@@ -17,7 +14,7 @@
 
         <div class="stats" data-reveal-group>
           <div v-for="s in stats()" :key="s.label" class="stat" data-reveal-item>
-            <span class="stat-num" :data-counter="s.value" :data-suffix="s.suffix">{{ s.value }}{{ s.suffix }}</span>
+            <span class="stat-num" data-counter>{{ s.value }}{{ s.suffix }}</span>
             <span class="stat-label">{{ s.label }}</span>
           </div>
         </div>
@@ -46,14 +43,19 @@ import { about, fill, meta, stats } from '~/data/profile'
   display: flex;
   flex-direction: column;
   justify-content: center;
+  /* One city's width. The section keeps the skyline's height free below the text */
+  --city-w: min(33vw, 480px, 50vh);
+  --edge: clamp(24px, 5vw, 64px); /* .container-fluid padding */
+  padding: 72px 0 calc(var(--city-w) * 0.5);
 }
+#about .section-head { margin-bottom: 2.25rem; }
 
 .about-grid {
   display: grid;
   grid-template-columns: 1.4fr 1fr;
   gap: 5rem;
   align-items: start;
-  margin-bottom: 4rem;
+  margin-bottom: 2.25rem;
 }
 .about-copy p {
   font-size: 1rem;
@@ -62,7 +64,7 @@ import { about, fill, meta, stats } from '~/data/profile'
   font-weight: 300;
   color: rgba(240,248,255,0.7);
 }
-@media (min-width: 992px) { .about-copy p { font-size: 1.25rem; } }
+@media (min-width: 62em) { .about-copy p { font-size: 1.25rem; } }
 .about-copy :deep(strong) {
   background: linear-gradient(transparent 64%, rgba(244,169,73,0.28) 64%);
   padding: 0 2px;
@@ -119,7 +121,7 @@ import { about, fill, meta, stats } from '~/data/profile'
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 2.5rem;
-  padding-top: 3rem;
+  padding-top: 1.75rem;
   border-top: 1px solid rgba(255,255,255,0.06);
 }
 .meta-label {
@@ -136,13 +138,27 @@ import { about, fill, meta, stats } from '~/data/profile'
   color: var(--c-secondary);
 }
 
-@media (max-width: 800px) {
+@media (max-width: 50em) {
   .about-grid { grid-template-columns: 1fr; gap: 3rem; }
   .about-meta { grid-template-columns: 1fr; gap: 1.75rem; }
   .stats { grid-template-columns: 1fr 1fr; }
 }
 
-@media (max-width: 767px) {
+/* Short laptop windows: tighter text, and the skyline only gets the height that is left */
+@media (min-width: 48em) and (max-height: 51.1875em) {
+  #about { --city-w: min(33vw, 50vh, calc(200vh - 60rem)); padding-top: 64px; }
+  #about .section-head { margin-bottom: 1.25rem; }
+  #about .section-head .text-eyebrow { margin-bottom: 12px; }
+  #about .section-head .text-display { font-size: clamp(2.25rem, min(6vw, 9vh), 4rem); }
+  .about-grid { margin-bottom: 1.25rem; }
+  .about-copy p { font-size: 1.05rem; }
+  .stats { gap: 0.9rem 1.5rem; }
+  .stat { padding-top: 12px; }
+  .stat-num { font-size: 2.6rem; margin-bottom: 4px; }
+  .about-meta { padding-top: 1.1rem; }
+}
+
+@media print, (max-width: 47.9375em), (max-height: 37.5em), (max-width: 61.25em) and (max-height: 56.1875em) {
   #about {
     height: auto;
     min-height: 100svh;
@@ -150,7 +166,8 @@ import { about, fill, meta, stats } from '~/data/profile'
     scroll-snap-align: none;
     scroll-snap-stop: unset;
     display: block;
-    padding: clamp(80px, 12vh, 140px) 0;
+    --city-w: min(50vw, 380px);
+    padding: clamp(80px, 12vh, 140px) 0 calc(var(--city-w) * 0.75);
   }
 }
 </style>
