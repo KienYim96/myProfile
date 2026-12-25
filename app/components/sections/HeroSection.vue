@@ -34,11 +34,10 @@
           </div>
           <pre class="code-block"><code><span v-for="(line, i) in codeLines" :key="i" class="code-line" :style="{ '--in': `${0.7 + i * 0.07}s` }"><span v-for="(tok, j) in line" :key="j" :class="tok[0]">{{ tok[1] }}</span><span v-if="i === codeLines.length - 1" class="code-cursor" /></span></code></pre>
         </div>
-        <!-- The logo's three letters as keys -->
+        <!-- The logo's two letters as keys -->
         <div class="caps enter" style="--in: 0.9s">
-          <KeyCap name="cap-y" :depth="16" :seconds="9" eager />
-          <KeyCap name="cap-c" :depth="28" :seconds="7.5" :phase="0.4" eager />
           <KeyCap name="cap-k" :depth="20" :seconds="8.5" :phase="0.7" eager />
+          <KeyCap name="cap-y" :depth="16" :seconds="9" eager />
         </div>
         </div>
       </div>
@@ -125,7 +124,7 @@ const codeLines: Tok[][] = [
   padding-right: clamp(0px, 4vw, 60px);
 }
 
-/* Code window with the Y, C and K keys along its lower edge */
+/* Code window with the K and Y keys along its lower edge */
 .code-stage {
   position: relative;
   width: 100%;
@@ -133,7 +132,7 @@ const codeLines: Tok[][] = [
   margin-bottom: 9vh;
 }
 .caps {
-  --cap: min(33%, 20vh); /* three keys, so never wider than the row */
+  --cap: min(33%, 20vh);
   position: absolute;
   left: -16%;
   right: -12%;
@@ -144,7 +143,6 @@ const codeLines: Tok[][] = [
 }
 .caps .cap { flex: none; width: var(--cap); }
 .caps .cap:nth-child(2) { margin-top: 4vh; }
-.caps .cap:nth-child(3) { margin-top: -2vh; }
 
 /* Code window graphic */
 .code-window {
@@ -435,13 +433,12 @@ const codeLines: Tok[][] = [
   }
   .marquee-viewport { width: 100%; }
 
-  /* No room for the code window: keep only the three keys, in the flow under the buttons */
+  /* No room for the code window: keep only the two keys, in the flow under the buttons */
   .code-window { display: none; }
   .hero-graphic { display: block; flex: none; width: 100%; max-width: 420px; padding: 0; margin-top: 2rem; }
   .code-stage { max-width: none; margin: 0; }
-  .caps { --cap: 34%; position: relative; inset: auto; margin: 0 -2%; }
+  .caps { --cap: 34%; position: relative; inset: auto; margin: 0 -2%; justify-content: flex-start; gap: 6%; }
   .caps .cap:nth-child(2) { margin-top: 14px; }
-  .caps .cap:nth-child(3) { margin-top: -10px; }
   .hero { min-height: 100svh; padding: 12vh 0 6vh; }
   .hero-row { flex-direction: column; gap: 0; }
   .hero-cont { width: 100%; max-width: 100%; }

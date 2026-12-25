@@ -20,12 +20,12 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: { lang: 'en' },
-      title: 'Yim Chik Kien — Full-Stack Developer',
+      title: 'Kien Yim — Full-Stack Developer',
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         { name: 'theme-color', content: '#141416' },
-        { name: 'author', content: 'Yim Chik Kien' },
-        { property: 'og:title', content: 'Yim Chik Kien — Full-Stack Developer' },
+        { name: 'author', content: 'Kien Yim' },
+        { property: 'og:title', content: 'Kien Yim — Full-Stack Developer' },
         { property: 'og:type', content: 'website' }
       ],
       link: [

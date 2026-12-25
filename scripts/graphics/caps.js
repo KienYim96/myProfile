@@ -56,7 +56,6 @@ const T = (s, px) => text(s, px)
 const mono = (s, px, dy) => text(s, px, "700 {}px 'JetBrains Mono'", dy)
 export default {
   'cap-y': shot(T('Y'), 'ghost', [.95, .35, -.28]),
-  'cap-c': shot(T('C'), 'light', [.8, -.5, .22]),
   'cap-k': shot(T('K'), 'amber', [.9, .5, .26]),
   'cap-braces': shot(mono('{ }', 520, -10), 'dark', [.85, .5, -.2]),
   'cap-enter': shot(icons.enter, 'amber', [.86, -.42, .18], { w: 1.5 }),

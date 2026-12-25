@@ -88,7 +88,7 @@ const home = usePublicAsset()('/')
 const title = 'From COBOL intern to full-stack — a 7-year journey'
 const description = 'A short retrospective on going from a COBOL summer internship to shipping Vue + Laravel apps across MY/SG.'
 useSeoMeta({
-  title: `${title} · Yim Chik Kien`,
+  title: `${title} · Kien Yim`,
   description,
   ogTitle: title,
   ogDescription: description,

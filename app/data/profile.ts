@@ -4,7 +4,7 @@ import type { MetaItem, Profile, Project, Role, SkillGroup, Stat } from '~/types
 // TODO(owner): add the most recent role (after Apr 2025) at the top of `roles`.
 
 export const profile: Profile = {
-  name: 'Yim Chik Kien',
+  name: 'Kien Yim',
   role: 'Full-Stack Developer',
   tagline:
     'Vue + Laravel · {years} years shipping web applications for healthcare, fintech, and brand-marketing clients across Malaysia & Singapore.',

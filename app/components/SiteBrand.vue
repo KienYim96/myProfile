@@ -1,6 +1,6 @@
 <template>
   <a :href="home ? '#home' : asset('/')" class="brand" :class="{ flow: !home }" :aria-label="home ? 'Back to top' : 'Home'">
-    <span class="brand-mark">YCK<span class="brand-dot">.</span></span>
+    <span class="brand-mark">KY<span class="brand-dot">.</span></span>
     <span class="brand-role">{{ profile.role }}</span>
   </a>
 </template>
