@@ -12,7 +12,7 @@ export const profile: Profile = {
   location: 'Kuala Lumpur, Malaysia',
   locations: ['KL', 'Singapore'],
   email: 'kienyim@gmail.com',
-  github: 'https://github.com/yimchikkien',
+  github: 'https://github.com/KienYim96',
   linkedin: '',
   stack: ['Vue.js', 'Laravel', 'TypeScript', 'MySQL'],
   careerStart: '2020-01',
